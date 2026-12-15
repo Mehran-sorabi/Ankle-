@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مچ پا">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>مراقبت از مچ پا و ساق</title>
+<style>
+  :root{
+    --bg:#f2f6f5; --card:#ffffff; --ink:#15302b; --muted:#5d726e; --line:#e2eae8;
+    --brand:#0f766e; --brand2:#14b8a6; --soft:#e6f6f3;
+    --amber:#f59e0b; --blue:#3b82f6; --purple:#8b5cf6; --red:#e11d48; --green:#16a34a;
+    --radius:16px; --shadow:0 2px 10px rgba(16,60,55,.07);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{font-family:"Vazirmatn",system-ui,-apple-system,"Segoe UI",Tahoma,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  body.noscroll{overflow:hidden}
+  button,select,input{font:inherit;color:inherit}
+  button{cursor:pointer}
+  h1,h2,h3{margin:0}
+  .hidden{display:none!important}
+
+  .topbar{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:14px 18px;padding-top:calc(14px + env(safe-area-inset-top))}
+  .brand{font-weight:700;font-size:18px;max-width:600px;margin:0 auto}
+  main{max-width:600px;margin:0 auto;padding:16px 16px 150px}
+  .view{display:none}
+  .view.active{display:block;animation:fade .2s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;justify-content:center;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar button{flex:1;max-width:150px;border:0;background:none;padding:8px 4px 10px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+  .tabbar button span{font-size:20px}
+  .tabbar button.active{color:var(--brand);font-weight:700}
+
+  .card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+  .muted{color:var(--muted)}
+  .hello h1{font-size:24px}
+  .hello p{margin:2px 0 14px;color:var(--muted)}
+
+  .rec{display:flex;gap:12px;align-items:flex-start;border-inline-start:5px solid var(--brand)}
+  .rec .rec-icon{font-size:28px;line-height:1}
+  .rec p{margin:4px 0 0;color:var(--muted);font-size:14px}
+  .rec.rest{border-inline-start-color:var(--amber)}
+  .rec.done{border-inline-start-color:var(--green)}
+  .tip{background:#fff7e6;border:1px solid #fde3a7;border-radius:12px;padding:12px 14px;font-size:14px;margin-bottom:14px}
+  .tip.bad{background:#fff0f2;border-color:#fbc8d1}
+
+  .presets{display:flex;gap:8px;overflow-x:auto;margin:4px 0 6px;padding-bottom:4px}
+  .chip{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500}
+  .chip:active{background:var(--soft);border-color:var(--brand2);color:var(--brand)}
+
+  .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:18px 2px 8px;font-size:16px;font-weight:700}
+  .sec-h small{font-weight:500;color:var(--muted);font-size:12px;text-align:end}
+
+  .ex-row{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px;box-shadow:var(--shadow);border:2px solid transparent;transition:border-color .15s,opacity .15s}
+  .ex-row.on{border-color:var(--brand2)}
+  .ex-row:not(.on){opacity:.72}
+  .chk{position:relative;flex:none;margin-top:4px}
+  .chk input{position:absolute;opacity:0;width:26px;height:26px;margin:0;cursor:pointer}
+  .chk span{display:block;width:26px;height:26px;border-radius:8px;border:2px solid #b9cbc7;background:#fff}
+  .chk input:checked + span{background:var(--brand);border-color:var(--brand)}
+  .chk input:checked + span::after{content:"✓";color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;height:100%}
+  .thumb{flex:none;width:96px;cursor:pointer}
+  .ex-main{flex:1;min-width:0}
+  .ex-title{font-weight:700;cursor:pointer;line-height:1.35}
+  .ex-rx{font-size:13px;color:var(--muted);margin-top:3px}
+  .info-link{display:block;color:var(--brand);font-size:13px;font-weight:600;margin-top:3px;cursor:pointer}
+  .seg{display:inline-flex;margin-top:6px;background:#eef3f2;border-radius:10px;padding:3px;gap:2px;flex-wrap:wrap}
+  .seg button{border:0;background:none;border-radius:8px;padding:4px 10px;font-size:12px;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--brand);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+  .start-bar{position:fixed;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));z-index:4;display:flex;justify-content:center;padding:0 16px;pointer-events:none}
+  .start-inner{pointer-events:auto;width:100%;max-width:568px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:10px;padding-inline-start:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+  .start-inner small{display:block;opacity:.75;font-size:12px}
+
+  .btn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 16px;font-weight:700;font-size:15px}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .btn.big{padding:13px 22px;font-size:16px}
+  .btn.small{padding:8px 12px;font-size:14px}
+  .btn.warn{background:#fff4f5;border-color:#fbc8d1;color:var(--red)}
+  .btn.ghost{background:none;border-color:transparent;color:var(--muted)}
+  .btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+  .btn:disabled{opacity:.5}
+  .start-inner .btn.primary{background:var(--brand2);border-color:var(--brand2)}
+  a.yt{display:inline-block;margin-top:12px;color:#c4302b;font-weight:700;text-decoration:none;font-size:14px}
+
+  /* Demo animations */
+  .demo{width:100%;height:auto;display:block;border-radius:12px}
+  .demo .bg{fill:#eef6f4}
+  .demo .lim{stroke:#2d4a45;stroke-width:7;stroke-linecap:round;fill:none}
+  .demo .hl{stroke:#f97316;stroke-width:14;stroke-linecap:round;opacity:.55;fill:none}
+  .demo .head{fill:#2d4a45}
+  .demo .floor{stroke:#b9cbc7;stroke-width:3}
+  .demo .wall{fill:#d5e2df}
+  .demo .furn{stroke:#8aa39e;stroke-width:5;stroke-linecap:round;fill:none}
+  .demo .skin{fill:#f0c9a8;stroke:#b98663;stroke-width:1.5;stroke-linejoin:round}
+  .demo .towel{stroke:#0d9488;stroke-width:3.5;stroke-linecap:round;fill:none}
+  .demo .arrow{stroke:#0f766e;stroke-width:3.5;fill:none;stroke-linecap:round}
+  .demo .arrowhead{fill:#0f766e}
+  .demo .glow{fill:#f97316;opacity:.45}
+  .demo .dash{stroke:#0f766e;stroke-width:2;stroke-dasharray:4 4;fill:none;opacity:.55}
+  .demo .trace{stroke:#f97316;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .demo .cap{font-size:10px;fill:#2d4a45;font-weight:700;font-family:"Vazirmatn",Tahoma,sans-serif}
+  .demo-box{border-radius:12px;overflow:hidden;margin:4px 0 10px}
+
+  /* Library */
+  details.lib{background:#fff;border-radius:14px;box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+  details.lib summary{list-style:none;padding:14px 16px;cursor:pointer;display:flex;gap:12px;align-items:center}
+  details.lib summary::-webkit-details-marker{display:none}
+  details.lib summary .ic{font-size:26px}
+  details.lib summary b{display:block}
+  details.lib summary small{color:var(--muted)}
+  details.lib summary::after{content:"▾";margin-inline-start:auto;color:var(--muted);transition:transform .2s}
+  details.lib[open] summary::after{transform:rotate(180deg)}
+  .lib-body{padding:0 16px 16px}
+  .detail h4{margin:14px 0 6px;font-size:13px;letter-spacing:.02em;color:var(--brand)}
+  .detail ol,.detail ul{margin:0;padding-inline-start:22px}
+  .detail li{margin:4px 0}
+  .detail .rx{background:var(--soft);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+  .var-item{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;font-size:14px}
+  .safety{background:#fff4f5;border:1px solid #fbc8d1;border-radius:14px;padding:14px 16px;font-size:14px;margin-bottom:14px}
+
+  /* Progress */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+  .stat{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:14px}
+  .stat b{font-size:26px;display:block;color:var(--brand)}
+  .stat small{color:var(--muted)}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+  .cal .dh{font-size:11px;color:var(--muted)}
+  .cal .d{aspect-ratio:1;border-radius:8px;background:#eef3f2;font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+  .cal .d.mob{background:#99e2d6;color:#0b4a44}
+  .cal .d.str{background:var(--brand);color:#fff;font-weight:700}
+  .cal .d.today{outline:2px solid var(--ink);outline-offset:1px}
+  .cal .d.future{opacity:.35}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+  .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-inline-end:4px}
+  .hist{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .hist:last-child{border-bottom:0}
+  .hist > div:first-child{flex:1;min-width:0}
+  .hist small{display:block;color:var(--muted);font-size:12px}
+  .pain-pill{font-size:13px;font-weight:700;border-radius:999px;padding:3px 9px;background:#eef3f2;white-space:nowrap}
+  .icon-btn{border:0;background:none;font-size:20px;padding:6px;border-radius:10px;line-height:1}
+  .icon-btn.sm{font-size:16px;opacity:.6}
+
+  /* Settings */
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .set-row:last-child{border-bottom:0}
+  .set-row small{display:block;color:var(--muted);font-size:12px}
+  select{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
+  .switch{position:relative;width:48px;height:28px;flex:none;direction:ltr}
+  .switch input{opacity:0;width:0;height:0}
+  .switch span{position:absolute;inset:0;background:#cbd8d5;border-radius:999px;transition:.2s;cursor:pointer}
+  .switch span::before{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+  .switch input:checked + span{background:var(--brand)}
+  .switch input:checked + span::before{transform:translateX(20px)}
+
+  /* Workout */
+  .workout{position:fixed;inset:0;z-index:20;background:#0f1f1d;color:#fff;display:flex;flex-direction:column;overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+  .workout > *{width:100%;max-width:560px;margin-left:auto;margin-right:auto}
+  .w-top{display:flex;align-items:center;gap:10px}
+  .w-top .icon-btn{color:#fff}
+  .w-progress{flex:1}
+  .w-bar{height:6px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+  .w-bar i{display:block;height:100%;width:0;background:var(--brand2);border-radius:99px}
+  .w-progress small{display:block;margin-top:5px;font-size:12px;opacity:.7}
+  .w-body{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:12px;--k:var(--brand2)}
+  .w-body.k-rest{--k:var(--amber)}
+  .w-body.k-prep{--k:var(--blue)}
+  .w-body.k-switch{--k:var(--purple)}
+  .w-tag{display:inline-block;background:var(--k);color:#06201d;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+  .w-name{font-size:22px;margin-top:8px;line-height:1.35}
+  .w-meta{opacity:.85;font-size:15px;margin-top:4px}
+  .w-badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+  .badge{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:rgba(255,255,255,.12)}
+  .badge.side{background:var(--k);color:#06201d}
+  .w-demo{width:min(88vw,340px);margin-top:12px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 3px var(--k)}
+  .ring-wrap{position:relative;width:min(44vw,180px);aspect-ratio:1;margin:14px auto 8px}
+  .ring{width:100%;height:100%;transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:12}
+  .ring-bg{stroke:rgba(255,255,255,.1)}
+  .ring-fg{stroke:var(--k);stroke-linecap:round}
+  .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ring-main{font-size:clamp(34px,11vw,52px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+  .ring-main.word{font-size:clamp(26px,8vw,38px)}
+  .ring-sub{margin-top:4px;opacity:.75;font-size:13px}
+  .w-cue{font-size:18px;font-weight:700;min-height:2.6em;padding:0 8px}
+  .w-note{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;font-size:14px;margin-top:8px;text-align:start;width:100%}
+  .w-how{width:100%;text-align:start;margin-top:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 14px;font-size:14px}
+  .w-how summary{cursor:pointer;font-weight:700}
+  .w-how ol{margin:8px 0 0;padding-inline-start:22px}
+  .w-how li{margin:4px 0}
+  .w-controls{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:16px;direction:ltr}
+  .ctl{border:0;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;font-size:22px}
+  .ctl.big{width:76px;height:76px;font-size:30px;background:var(--brand2);color:#06201d}
+  .w-actions{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .w-actions .btn{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
+  .w-actions .btn.warn{background:rgba(225,29,72,.18);color:#ffb3c1}
+
+  .summary{text-align:center;padding-top:30px}
+  .summary .big-emoji{font-size:64px}
+  .summary h2{font-size:28px;margin:8px 0 4px}
+  .sum-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+  .sum-tiles div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 6px}
+  .sum-tiles b{display:block;font-size:22px}
+  .sum-tiles small{opacity:.7;font-size:12px}
+  .sum-advice{background:rgba(255,255,255,.08);border-radius:14px;padding:14px;text-align:start;font-size:15px;margin-bottom:14px}
+  .sum-list{text-align:start;background:rgba(255,255,255,.05);border-radius:14px;padding:6px 14px;margin-bottom:20px}
+  .sum-list div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+  .sum-list div:last-child{border-bottom:0}
+
+  /* Modal */
+  .modal-wrap{position:fixed;inset:0;z-index:50;background:rgba(5,20,18,.55);display:flex;align-items:flex-end;justify-content:center;padding:16px}
+  @media (min-width:640px){.modal-wrap{align-items:center}}
+  .modal{background:#fff;color:var(--ink);width:100%;max-width:480px;max-height:88vh;overflow-y:auto;border-radius:20px;padding:20px;animation:up .2s ease}
+  @keyframes up{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+  .modal h3{font-size:19px;margin-bottom:8px}
+  .modal-body{font-size:15px}
+  .modal-body p{margin:6px 0}
+  .modal-btns{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .pain{text-align:center;margin-top:12px}
+  .pain-face{font-size:52px}
+  .pain-val{font-size:16px;margin:4px 0 10px}
+  .pain-val b{font-size:30px}
+  .pain input[type=range]{width:100%;accent-color:var(--brand)}
+  .pain-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+  .toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center;max-width:90vw}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="brand" id="brand"></div></header>
+
+<main>
+  <section id="view-home" class="view active"></section>
+  <section id="view-library" class="view"></section>
+  <section id="view-progress" class="view"></section>
+  <section id="view-settings" class="view"></section>
+</main>
+
+<nav class="tabbar" id="tabbar"></nav>
+
+<div id="workout" class="workout hidden"></div>
+<div id="modal" class="modal-wrap hidden"><div class="modal" id="modal-box"></div></div>
+<div id="toast" class="toast"></div>
+
+<script>
+'use strict';
+/* ================= helpers ================= */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('ankleapp.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('ankleapp.' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const pad = n => String(n).padStart(2, '0');
+const dayKey = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const daysAgo = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+const painColor = p => p <= 3 ? 'var(--green)' : p <= 6 ? 'var(--amber)' : 'var(--red)';
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove('show'), 2400); }
+
+/* ================= settings & language ================= */
+let settings = Object.assign({ rest: 20, prep: 10, sound: true, voice: false, wake: true, lang: 'fa' }, store.get('settings', {}));
+let lang = settings.lang === 'en' ? 'en' : 'fa';
+const locale = () => lang === 'fa' ? 'fa-IR' : undefined;
+const nf = x => lang === 'fa' ? String(x).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(x);
+const fmtTime = sec => { sec = Math.round(sec); return sec < 60 ? t('secShort', { n: sec }) : nf(`${Math.floor(sec / 60)}:${pad(sec % 60)}`); };
+const fmtMin = sec => sec < 60 ? t('secShort', { n: Math.round(sec) }) : t('approxMin', { n: Math.max(1, Math.round(sec / 60)) });
+
+const I18N = {
+  en: {
+    appName: '🦶 Ankle & Calf Care', docTitle: 'Ankle & Calf Care',
+    tabToday: 'Today', tabEx: 'Exercises', tabProgress: 'Progress', tabSettings: 'Settings',
+    morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening',
+    sessionsToday: '{n} session(s) today', noSessionsToday: 'No sessions yet today',
+    secShort: '{n} s', approxMin: '~{n} min', arrow: '→', outOf10: '/10', standard: 'Standard',
+    left: 'Left', right: 'Right', sideBadge: '{s} side',
+    recDoneT: 'Strength done for today', recDoneX: 'Nice work! You can still repeat the mobility & stretches later today (1–2× a day).',
+    recRestT: 'Recovery day for strength', recRestX: 'You strengthened yesterday — give your tendons a day off. Do the daily mobility & stretches today.',
+    recWeekT: 'Weekly strength goal reached', recWeekX: 'You’ve done {n} strength days this week. Stick to mobility & stretches today.',
+    recGoT: 'Today is a strength day', recGoX: 'Full routine recommended ({n}/4 strength days in the last 7 days).',
+    tipBad: '⚠️ Your pain went up a lot last session ({a} → {b}). Stick to gentle mobility or the easier versions, and see a doctor or physio if it isn’t settling.',
+    tipMild: '💡 Last session ended at {b}/10. If your ankle is noticeably sorer this morning, use fewer reps or the easier versions for a few days.',
+    preDaily: '🌿 Daily stretch', preFull: '💪 Full routine', preStrength: '🏋️ Strength only', preClear: 'Clear',
+    howLink: '▶ Watch demo & how-to', include: 'Include',
+    painRule: '🩺 <b>Pain rule:</b> mild discomfort (0–3/10) is OK. Stop anything that causes sharp, shooting or worsening pain. Tap <b>😣 This hurts</b> during a session for options.',
+    nothingSel: 'Nothing selected', nEx: '{n} exercise(s)', tickSome: 'tick some exercises', start: '▶ Start',
+    label_full: 'Full routine', label_daily: 'Daily mobility & stretch', label_strength: 'Strength session', label_custom: 'Custom session',
+    secMobility: 'Gentle Mobility', secStretch: 'Calf & Ankle Stretches', secStrength: 'Strengthening',
+    freqDaily: 'Daily · 1–2× a day', freqStrength: 'Every other day · 3–4× a week',
+    safetyFirst: '🩺 <b>Safety first:</b> mild stretching or muscle fatigue is normal, but <b>stop</b> any movement that causes sharp, shooting or worsening pain. If you have a recent injury with significant swelling, bruising or trouble bearing weight, get it checked by a doctor or physiotherapist first.',
+    practise: '▶ Practise this one', close: 'Close',
+    hTargets: 'Targets', hRx: 'Prescription', hHow: 'How to do it', hDirs: 'The 4 directions', hTips: 'Tips', hVariants: 'Other versions',
+    ytLink: '▶ Watch real videos on YouTube',
+    stTotal: 'Total sessions', stStreak: 'Day streak', stStrength: 'Strength days (last 7)', stToday: 'Sessions today',
+    last4: 'Last 4 weeks', lgMob: 'Mobility / stretch', lgStr: 'Included strength',
+    painTrend: 'Pain trend', painTrendSub: '(0–10, last {n} sessions)', before: 'Before', after: 'After', safeZone: 'Safe zone 0–3', older: 'older', latest: 'latest',
+    history: 'History', noHistory: 'No sessions yet. Finish your first session and it will show up here.', nSets: '{n} sets', pain: 'Pain',
+    delQ: 'Delete this session?', del: 'Delete', cancel: 'Cancel',
+    weekdays: 'M,T,W,T,F,S,S',
+    sLang: 'Language', sLangSub: 'App language', sRest: 'Rest between sets', sRestSub: 'Break between sets of the same exercise',
+    sPrep: 'Get-ready time', sPrepSub: 'Countdown before each exercise', sSound: 'Beeps', sSoundSub: 'Tempo & countdown sounds',
+    sVoice: 'Voice coach', sVoiceSub: 'Speaks exercise names and cues', sWake: 'Keep screen on', sWakeSub: 'During a session (if your browser supports it)',
+    sSafety: 'Safety information', view: 'View', sResetVar: 'Reset exercise versions', sResetVarSub: 'Set every exercise back to Standard', reset: 'Reset',
+    sClear: 'Clear history', sClearSub: 'Deletes all saved sessions on this device', clear: 'Clear',
+    footer: 'Your data stays on this device (saved in the browser).<br>This app is general guidance, not medical advice.',
+    iosInstall: '📲 <b>Install as an iPhone app:</b> tap <b>Share (□↑)</b> in Safari, then choose <b>Add to Home Screen</b>.',
+    saved: 'Saved', secUnit: 's', allStd: 'All exercises set to Standard', clearQ: 'Clear all history?', clearQX: '<p>This permanently deletes every saved session on this device.</p>',
+    delAll: 'Delete everything', cleared: 'History cleared', voiceOn: 'Voice coach on.', noVoice: 'No voice for this language on this device — beeps will still guide you.',
+    safetyT: '🩺 Before you start',
+    safetyX: '<p>This app guides you through a gentle routine to ease ankle pain and stiffness and to stretch and strengthen your ankle and calf muscles.</p><p>✅ Mild stretching or muscle fatigue is normal — stay around <b>0–3 out of 10</b> pain.</p><p>⛔ <b>Stop</b> any movement that causes sharp, shooting or worsening pain.</p><p>🏥 If you had a recent injury with significant swelling, bruising or trouble bearing weight, get it checked by a doctor or physiotherapist first.</p><p>📅 Mobility & stretches: 1–2× daily. Strengthening: every other day (3–4× a week).</p><p class="muted">You’ll need: a chair, a wall and a small towel.</p>',
+    letsGo: 'I understand — let’s go',
+    quickPain: 'Quick pain check', painNow: 'How much does your ankle hurt right now?',
+    pNone: 'No pain', pMild: 'Mild — OK to exercise', pMod: 'Moderate — take it easy', pSev: 'Severe — rest is advised',
+    scale0: '0 · none', scale10: '10 · worst', cont: 'Continue',
+    highT: '⚠️ Your pain is high', highX: '<p>At 7+/10 it is usually best to rest the ankle today. If the pain is new, from an injury, or comes with swelling or trouble walking, please see a doctor or physiotherapist.</p><p>If you still want to move, the gentle seated mobility is the safest option.</p>',
+    gentleOnly: 'Gentle mobility only', contAnyway: 'Continue with my plan anyway',
+    modT: 'Take it easy today', modX: '<p>Your pain is moderate. Using the easier versions (seated, smaller range, lighter effort) is a good idea today.</p>',
+    useEasier: 'Use easier versions', keepPlan: 'Keep my plan', tickOne: 'Tick at least one exercise',
+    tagPrep: 'Get ready', tagRest: 'Rest', tagSwitch: 'Switch sides', tagHold: 'Hold', tagGo: 'Go',
+    exOf: 'Exercise {a} of {b}', startsLeft: 'Starts on LEFT side', dirOf: 'Direction {a} of {b}: <b>{c}</b>', setOf: 'Set {a} of {b}',
+    nextDir: 'Next: {c}', nextSet: 'Next: set {a} of {b}', switchMeta: 'Get into position for your other side', nextRight: 'Next: RIGHT side',
+    setDone: '✓ Set done', skipRest: 'Skip rest', ready: 'I’m ready', hurts: '😣 This hurts',
+    letterOf: 'Letter {a} of {b}', repOf: 'Rep {a} of {b} · {s}s', secHold: 'seconds hold', secRest: 'seconds rest', seconds: 'seconds', paused: 'Paused',
+    cueHoldSide: 'Hold steady on the {s} side — breathe slowly', cueHold: 'Hold steady — breathe slowly', cueRest: 'Shake it out and relax',
+    cueSwitch: 'Switch to the RIGHT side', cuePos: 'Get into position', cueLeftFirst: ' — LEFT side first',
+    sayPrep: 'Get ready. {name}.', sayLeft: ' Start with your left side.', sayRest: 'Rest.', saySwitch: 'Switch to your right side.',
+    sayHold: '{side}Set {set}. Hold for {dur} seconds.', saySide: '{s} side. ', sayDone: 'Session complete. Great work!',
+    hurtT: '😣 Listen to your body', hurtX: '<p><b>Stop</b> if the pain is sharp, shooting, or getting worse.</p><p>Mild stretch or muscle fatigue (0–3/10) is OK — you can make it easier by reducing the range of motion, the effort, or the number of reps.</p>',
+    easierIs: 'Easier version: ', toEasier: 'Switch to easier version ({l})', skipEx: 'Skip this exercise', endNow: 'End session now', okCont: 'It’s OK — continue', switched: 'Switched to the easier version',
+    endQ: 'End this session?', canSave: '<p>You can save what you have done so far.</p>', noSetsYet: '<p>No sets completed yet.</p>',
+    finishSave: 'Finish & save progress', discard: 'Discard session', keepGoing: 'Keep going',
+    nothingT: 'Nothing to save', nothingX: '<p>No sets were completed, so this session was not saved.</p>', ok: 'OK',
+    doneT: 'Session complete 🎉', feelNow: 'How does your ankle feel now?',
+    great: 'Great work!', time: 'Time', setsDone: 'Sets done',
+    advBad: '⚠️ Your pain went up noticeably. Rest today, use only the gentle mobility or easier versions for a few days, and see a doctor or physiotherapist if it doesn’t settle.',
+    advMild: '💡 A little sore. That can be normal, but if your ankle feels noticeably sorer tomorrow morning, cut back the reps or use the seated/easier versions for a few days.',
+    advGood: '✅ Pain stayed in the safe zone (0–3). Great — keep it up! Mobility & stretches 1–2× a day, strength every other day.',
+    doneBtn: 'Done', traceLetter: 'Trace the letter “{l}” with your big toe'
+  },
+  fa: {
+    appName: '🦶 مراقبت از مچ پا و ساق', docTitle: 'مراقبت از مچ پا و ساق',
+    tabToday: 'امروز', tabEx: 'تمرین‌ها', tabProgress: 'پیشرفت', tabSettings: 'تنظیمات',
+    morning: 'صبح بخیر', afternoon: 'عصر بخیر', evening: 'شب بخیر',
+    sessionsToday: 'امروز {n} جلسه تمرین', noSessionsToday: 'امروز هنوز تمرینی انجام نشده',
+    secShort: '{n} ثانیه', approxMin: 'حدود {n} دقیقه', arrow: '←', outOf10: ' از ۱۰', standard: 'استاندارد',
+    left: 'چپ', right: 'راست', sideBadge: 'سمت {s}',
+    recDoneT: 'تمرین تقویتی امروز انجام شد', recDoneX: 'آفرین! می‌توانید تمرین‌های تحرکی و کششی را بعداً امروز دوباره انجام دهید (روزی ۱ تا ۲ بار).',
+    recRestT: 'روز استراحت از تمرین تقویتی', recRestX: 'دیروز تمرین تقویتی انجام دادید؛ به تاندون‌هایتان یک روز استراحت بدهید. امروز فقط تمرین‌های تحرکی و کششی را انجام دهید.',
+    recWeekT: 'هدف تقویتی این هفته کامل شد', recWeekX: 'این هفته {n} روز تمرین تقویتی انجام داده‌اید. امروز فقط تمرین‌های تحرکی و کششی.',
+    recGoT: 'امروز روز تمرین تقویتی است', recGoX: 'برنامه کامل پیشنهاد می‌شود ({n} از ۴ روز تقویتی در ۷ روز گذشته).',
+    tipBad: '⚠️ درد شما در جلسه قبل زیاد شد ({a} ← {b}). فقط تمرین‌های ملایم یا نسخه‌های آسان‌تر را انجام دهید و اگر بهتر نشد به پزشک یا فیزیوتراپ مراجعه کنید.',
+    tipMild: '💡 جلسه قبل با درد {b} از ۱۰ تمام شد. اگر امروز صبح مچ پایتان دردناک‌تر است، چند روز تکرارها را کم کنید یا نسخه‌های آسان‌تر را انجام دهید.',
+    preDaily: '🌿 کشش روزانه', preFull: '💪 برنامه کامل', preStrength: '🏋️ فقط تقویتی', preClear: 'پاک کردن',
+    howLink: '▶ دیدن نمایش حرکت و آموزش', include: 'انتخاب',
+    painRule: '🩺 <b>قانون درد:</b> ناراحتی خفیف (۰ تا ۳ از ۱۰) اشکالی ندارد. هر حرکتی که درد تیز، تیرکشنده یا رو به افزایش ایجاد کند را متوقف کنید. در حین تمرین برای گزینه‌ها دکمه <b>😣 درد دارم</b> را بزنید.',
+    nothingSel: 'چیزی انتخاب نشده', nEx: '{n} تمرین', tickSome: 'چند تمرین را انتخاب کنید', start: '▶ شروع',
+    label_full: 'برنامه کامل', label_daily: 'تحرک و کشش روزانه', label_strength: 'جلسه تقویتی', label_custom: 'جلسه دلخواه',
+    secMobility: 'تحرک ملایم', secStretch: 'کشش ساق و مچ پا', secStrength: 'تمرین‌های تقویتی',
+    freqDaily: 'روزانه · روزی ۱ تا ۲ بار', freqStrength: 'یک روز در میان · ۳ تا ۴ بار در هفته',
+    safetyFirst: '🩺 <b>اول ایمنی:</b> احساس کشش ملایم یا خستگی عضله طبیعی است، اما هر حرکتی که درد تیز، تیرکشنده یا رو به افزایش ایجاد کند را <b>متوقف کنید</b>. اگر آسیب تازه با تورم زیاد، کبودی یا مشکل در راه رفتن دارید، ابتدا به پزشک یا فیزیوتراپ مراجعه کنید.',
+    practise: '▶ همین تمرین را انجام بده', close: 'بستن',
+    hTargets: 'عضلات هدف', hRx: 'مقدار تمرین', hHow: 'روش انجام', hDirs: 'چهار جهت', hTips: 'نکته‌ها', hVariants: 'نسخه‌های دیگر',
+    ytLink: '▶ دیدن ویدیوی واقعی در یوتیوب',
+    stTotal: 'کل جلسات', stStreak: 'روزهای پیاپی', stStrength: 'روزهای تقویتی (۷ روز اخیر)', stToday: 'جلسات امروز',
+    last4: '۴ هفته اخیر', lgMob: 'تحرک / کشش', lgStr: 'همراه با تقویتی',
+    painTrend: 'روند درد', painTrendSub: '(۰ تا ۱۰، {n} جلسه اخیر)', before: 'قبل', after: 'بعد', safeZone: 'محدوده امن ۰ تا ۳', older: 'قدیمی‌تر', latest: 'جدیدتر',
+    history: 'تاریخچه', noHistory: 'هنوز جلسه‌ای ثبت نشده. بعد از اولین جلسه، اینجا نمایش داده می‌شود.', nSets: '{n} ست', pain: 'درد',
+    delQ: 'این جلسه حذف شود؟', del: 'حذف', cancel: 'انصراف',
+    weekdays: 'ش,ی,د,س,چ,پ,ج',
+    sLang: 'زبان / Language', sLangSub: 'زبان برنامه', sRest: 'استراحت بین ست‌ها', sRestSub: 'استراحت بین ست‌های یک تمرین',
+    sPrep: 'زمان آماده شدن', sPrepSub: 'شمارش معکوس قبل از هر تمرین', sSound: 'صدای بوق', sSoundSub: 'صدای ریتم و شمارش معکوس',
+    sVoice: 'مربی صوتی', sVoiceSub: 'نام تمرین‌ها و راهنمایی‌ها را می‌گوید (اگر گوشی صدای فارسی داشته باشد)', sWake: 'روشن ماندن صفحه', sWakeSub: 'در طول تمرین (اگر مرورگر پشتیبانی کند)',
+    sSafety: 'اطلاعات ایمنی', view: 'مشاهده', sResetVar: 'بازنشانی نسخه تمرین‌ها', sResetVarSub: 'همه تمرین‌ها به حالت استاندارد برگردند', reset: 'بازنشانی',
+    sClear: 'پاک کردن تاریخچه', sClearSub: 'همه جلسات ذخیره‌شده در این دستگاه حذف می‌شوند', clear: 'پاک کردن',
+    footer: 'اطلاعات شما فقط روی همین دستگاه ذخیره می‌شود.<br>این برنامه راهنمای عمومی است و جایگزین توصیه پزشکی نیست.',
+    iosInstall: '📲 <b>نصب روی آیفون مثل یک اپلیکیشن:</b> در پایین صفحه سافاری دکمه <b>اشتراک‌گذاری (مربع با فلش رو به بالا)</b> را بزنید و گزینه <b>Add to Home Screen</b> را انتخاب کنید.',
+    saved: 'ذخیره شد', secUnit: 'ثانیه', allStd: 'همه تمرین‌ها استاندارد شدند', clearQ: 'کل تاریخچه پاک شود؟', clearQX: '<p>همه جلسات ذخیره‌شده در این دستگاه برای همیشه حذف می‌شوند.</p>',
+    delAll: 'حذف همه', cleared: 'تاریخچه پاک شد', voiceOn: 'مربی صوتی روشن شد.', noVoice: 'این دستگاه صدای فارسی ندارد؛ صدای بوق همچنان شما را راهنمایی می‌کند.',
+    safetyT: '🩺 قبل از شروع',
+    safetyX: '<p>این برنامه شما را در یک برنامه تمرینی ملایم برای کاهش درد و خشکی مچ پا و کشش و تقویت عضلات مچ و ساق پا راهنمایی می‌کند.</p><p>✅ کشش ملایم یا خستگی عضله طبیعی است؛ درد را در حد <b>۰ تا ۳ از ۱۰</b> نگه دارید.</p><p>⛔ هر حرکتی که درد تیز، تیرکشنده یا رو به افزایش ایجاد کند را <b>متوقف کنید</b>.</p><p>🏥 اگر آسیب تازه با تورم زیاد، کبودی یا مشکل در راه رفتن دارید، ابتدا به پزشک یا فیزیوتراپ مراجعه کنید.</p><p>📅 تحرک و کشش: روزی ۱ تا ۲ بار. تقویتی: یک روز در میان (۳ تا ۴ بار در هفته).</p><p class="muted">وسایل لازم: یک صندلی، یک دیوار و یک حوله کوچک.</p>',
+    letsGo: 'متوجه شدم، شروع کنیم',
+    quickPain: 'بررسی سریع درد', painNow: 'الان مچ پایتان چقدر درد دارد؟',
+    pNone: 'بدون درد', pMild: 'خفیف — تمرین اشکالی ندارد', pMod: 'متوسط — آرام‌تر تمرین کنید', pSev: 'شدید — استراحت توصیه می‌شود',
+    scale0: '۰ · بدون درد', scale10: '۱۰ · بدترین', cont: 'ادامه',
+    highT: '⚠️ درد شما زیاد است', highX: '<p>با درد ۷ یا بیشتر، معمولاً بهتر است امروز به مچ پا استراحت بدهید. اگر درد تازه است، به دنبال آسیب ایجاد شده، یا با تورم یا مشکل در راه رفتن همراه است، لطفاً به پزشک یا فیزیوتراپ مراجعه کنید.</p><p>اگر باز هم می‌خواهید حرکت کنید، تمرین‌های تحرکی ملایم در حالت نشسته امن‌ترین گزینه است.</p>',
+    gentleOnly: 'فقط تحرک ملایم', contAnyway: 'با همان برنامه ادامه بده',
+    modT: 'امروز آرام‌تر تمرین کنید', modX: '<p>درد شما متوسط است. امروز بهتر است از نسخه‌های آسان‌تر (نشسته، دامنه حرکت کمتر، فشار کمتر) استفاده کنید.</p>',
+    useEasier: 'استفاده از نسخه‌های آسان‌تر', keepPlan: 'همان برنامه', tickOne: 'حداقل یک تمرین انتخاب کنید',
+    tagPrep: 'آماده شوید', tagRest: 'استراحت', tagSwitch: 'تعویض طرف', tagHold: 'نگه دارید', tagGo: 'شروع',
+    exOf: 'تمرین {a} از {b}', startsLeft: 'شروع با سمت چپ', dirOf: 'جهت {a} از {b}: <b>{c}</b>', setOf: 'ست {a} از {b}',
+    nextDir: 'بعدی: {c}', nextSet: 'بعدی: ست {a} از {b}', switchMeta: 'برای طرف دیگر آماده شوید', nextRight: 'بعدی: سمت راست',
+    setDone: '✓ ست تمام شد', skipRest: 'رد کردن استراحت', ready: 'آماده‌ام', hurts: '😣 درد دارم',
+    letterOf: 'حرف {a} از {b}', repOf: 'تکرار {a} از {b} · {s} ثانیه', secHold: 'ثانیه نگه دارید', secRest: 'ثانیه استراحت', seconds: 'ثانیه', paused: 'مکث',
+    cueHoldSide: 'در سمت {s} ثابت نگه دارید و آرام نفس بکشید', cueHold: 'ثابت نگه دارید و آرام نفس بکشید', cueRest: 'پا را تکان دهید و شل کنید',
+    cueSwitch: 'به سمت راست بروید', cuePos: 'در وضعیت شروع قرار بگیرید', cueLeftFirst: ' — اول سمت چپ',
+    sayPrep: 'آماده شوید. {name}.', sayLeft: ' با سمت چپ شروع کنید.', sayRest: 'استراحت.', saySwitch: 'به سمت راست بروید.',
+    sayHold: '{side}ست {set}. {dur} ثانیه نگه دارید.', saySide: 'سمت {s}. ', sayDone: 'جلسه تمام شد. آفرین!',
+    hurtT: '😣 به بدن خود گوش دهید', hurtX: '<p>اگر درد تیز، تیرکشنده یا رو به افزایش است، <b>متوقف کنید</b>.</p><p>کشش ملایم یا خستگی عضله (۰ تا ۳ از ۱۰) اشکالی ندارد؛ می‌توانید با کم کردن دامنه حرکت، شدت فشار یا تعداد تکرار، تمرین را آسان‌تر کنید.</p>',
+    easierIs: 'نسخه آسان‌تر: ', toEasier: 'تغییر به نسخه آسان‌تر ({l})', skipEx: 'رد کردن این تمرین', endNow: 'پایان جلسه', okCont: 'مشکلی نیست، ادامه', switched: 'به نسخه آسان‌تر تغییر کرد',
+    endQ: 'این جلسه تمام شود؟', canSave: '<p>می‌توانید کارهایی که تا الان انجام داده‌اید را ذخیره کنید.</p>', noSetsYet: '<p>هنوز هیچ ستی کامل نشده.</p>',
+    finishSave: 'پایان و ذخیره', discard: 'حذف جلسه', keepGoing: 'ادامه تمرین',
+    nothingT: 'چیزی برای ذخیره نیست', nothingX: '<p>هیچ ستی کامل نشد، بنابراین این جلسه ذخیره نشد.</p>', ok: 'باشه',
+    doneT: 'جلسه تمام شد 🎉', feelNow: 'الان مچ پایتان چه حسی دارد؟',
+    great: 'آفرین، عالی بود!', time: 'زمان', setsDone: 'ست‌های انجام‌شده',
+    advBad: '⚠️ درد شما به‌طور محسوسی بیشتر شد. امروز استراحت کنید، چند روز فقط تمرین‌های ملایم یا نسخه‌های آسان‌تر را انجام دهید و اگر بهتر نشد به پزشک یا فیزیوتراپ مراجعه کنید.',
+    advMild: '💡 کمی درد دارید. این می‌تواند طبیعی باشد، اما اگر فردا صبح مچ پایتان دردناک‌تر بود، چند روز تکرارها را کم کنید یا از نسخه‌های نشسته/آسان‌تر استفاده کنید.',
+    advGood: '✅ درد در محدوده امن (۰ تا ۳) ماند. عالی است، ادامه دهید! تحرک و کشش روزی ۱ تا ۲ بار، تقویتی یک روز در میان.',
+    doneBtn: 'تمام', traceLetter: 'حرف «{l}» را با شست پا در هوا بنویسید'
+  }
+};
+function t(key, vars) {
+  let s = I18N[lang][key];
+  if (s == null) s = I18N.en[key];
+  if (s == null) return key;
+  if (vars) s = s.replace(/\{(\w+)\}/g, (m, k) => vars[k] == null ? '' : (typeof vars[k] === 'number' ? nf(vars[k]) : vars[k]));
+  return s;
+}
+const sideName = s => s === 'L' ? t('left') : t('right');
+
+/* ================= exercise data ================= */
+const SECTIONS = {
+  mobility: { name: 'secMobility', freq: 'freqDaily', icon: '🌿' },
+  stretch: { name: 'secStretch', freq: 'freqDaily', icon: '🧘' },
+  strength: { name: 'secStrength', freq: 'freqStrength', icon: '💪' }
+};
+const LETTERS = {
+  en: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''),
+  fa: 'ا ب پ ت ث ج چ ح خ د ذ ر ز ژ س ش ص ض ط ظ ع غ ف ق ک گ ل م ن و ه ی'.split(' ')
+};
+const TOWEL = {
+  en: {
+    straight: ['Sit on the floor or a bed with the leg you are stretching out in front of you.', 'Keep that knee straight.', 'Loop a towel or strap around the ball of your foot.', 'Gently pull the towel so your toes come back toward you until you feel a stretch in the calf.', 'Hold steady and breathe — no bouncing.'],
+    bent: ['Sit on the floor or a bed with the leg you are stretching out in front of you.', 'Bend that knee slightly (put a small rolled towel under it).', 'Loop a towel or strap around the ball of your foot.', 'Gently pull the towel so your toes come back toward you until you feel a stretch low in the calf / Achilles.', 'Hold steady and breathe — no bouncing.']
+  },
+  fa: {
+    straight: ['روی زمین یا تخت بنشینید و پایی را که می‌خواهید کشش دهید جلوی خود دراز کنید.', 'زانو را صاف نگه دارید.', 'یک حوله یا کش را دور جلوی کف پا (زیر پنجه‌ها) بیندازید.', 'به آرامی حوله را بکشید تا پنجه‌ها به سمت شما بیایند و کشش را در ساق حس کنید.', 'ثابت نگه دارید و آرام نفس بکشید؛ فنری حرکت نکنید.'],
+    bent: ['روی زمین یا تخت بنشینید و پایی را که می‌خواهید کشش دهید جلوی خود دراز کنید.', 'زانو را کمی خم کنید (یک حوله لوله‌شده زیر آن بگذارید).', 'یک حوله یا کش را دور جلوی کف پا (زیر پنجه‌ها) بیندازید.', 'به آرامی حوله را بکشید تا پنجه‌ها به سمت شما بیایند و کشش را در پایین ساق / تاندون آشیل حس کنید.', 'ثابت نگه دارید و آرام نفس بکشید؛ فنری حرکت نکنید.']
+  }
+};
+
+const EXERCISES = [
+  {
+    id: 'pumps', section: 'mobility', icon: '🦶', type: 'paced', perSide: false, sets: 2, reps: 20, phaseDurs: [1.5, 1.5],
+    txt: {
+      en: { name: 'Ankle Pumps', target: 'Ankle joint mobility · circulation · stiffness relief', rx: '2 sets × 15–20 slow reps',
+        phaseText: [{ short: 'Point', label: 'Point your toes away from you' }, { short: 'Pull', label: 'Pull your toes back toward your shin' }],
+        howTo: ['Sit or lie down with your legs extended in front of you.', 'Slowly point your toes away from you as far as is comfortable.', 'Then pull your toes back toward your shin as far as is comfortable.', 'Follow the on-screen “Point / Pull” rhythm. Both feet can work together.'],
+        tips: ['Great first thing in the morning or after sitting for a long time.', 'Move slowly and smoothly through a comfortable range.'], yt: 'ankle pumps exercise' },
+      fa: { name: 'پمپ مچ پا', target: 'تحرک مفصل مچ · گردش خون · کاهش خشکی', rx: '۲ ست × ۱۵ تا ۲۰ تکرار آهسته',
+        phaseText: [{ short: 'جلو', label: 'پنجه پا را به جلو و دور از خود ببرید' }, { short: 'عقب', label: 'پنجه پا را به سمت ساق پا بکشید' }],
+        howTo: ['بنشینید یا دراز بکشید و پاها را جلوی خود صاف کنید.', 'به آرامی پنجه پا را تا جایی که راحت هستید به جلو و دور از خود ببرید.', 'سپس پنجه پا را تا جایی که راحت هستید به سمت ساق پا بکشید.', 'با ریتم «جلو / عقب» روی صفحه هماهنگ شوید. می‌توانید هر دو پا را همزمان حرکت دهید.'],
+        tips: ['صبح‌ها بعد از بیدار شدن یا بعد از مدت طولانی نشستن عالی است.', 'آهسته و نرم و در دامنه‌ای راحت حرکت کنید.'], yt: 'تمرین پمپ مچ پا' }
+    },
+    variants: { easier: { reps: 15, txt: {
+      en: { label: 'Easier', rx: '2 sets × 15 reps, small range', note: 'Lie down with your leg resting on a pillow and move only through a small, pain-free range.' },
+      fa: { label: 'آسان‌تر', rx: '۲ ست × ۱۵ تکرار، دامنه کم', note: 'دراز بکشید، پا را روی یک بالش بگذارید و فقط در دامنه‌ای کوچک و بدون درد حرکت دهید.' } } } }
+  },
+  {
+    id: 'alphabet', section: 'mobility', icon: '🔤', type: 'paced', perSide: true, sets: 1, reps: 1, alphabet: true, letterDur: 2.5, phaseCounter: true,
+    txt: {
+      en: { name: 'Ankle Alphabet', target: 'Ankle mobility in every direction', rx: '1× through A–Z per ankle',
+        howTo: ['Sit with your foot hanging off the edge of a chair or bed.', 'Using your big toe as a “pen”, trace each CAPITAL letter in the air.', 'Move from the ankle — keep your knee and thigh still.', 'Follow the letter shown on screen.'],
+        tips: ['Make the letters as big as is comfortable for more range of motion.'], yt: 'ankle alphabet exercise' },
+      fa: { name: 'الفبای مچ پا', target: 'تحرک مچ پا در همه جهت‌ها', rx: 'یک بار کل حروف الفبا (الف تا ی) برای هر مچ',
+        howTo: ['روی لبه صندلی یا تخت بنشینید طوری که پایتان آویزان باشد.', 'شست پا را مثل یک «قلم» در نظر بگیرید و هر حرف را در هوا بنویسید.', 'حرکت فقط از مچ باشد؛ زانو و ران را ثابت نگه دارید.', 'حرفی را که روی صفحه نشان داده می‌شود دنبال کنید.'],
+        tips: ['حروف را تا جایی که راحت هستید بزرگ بنویسید تا دامنه حرکت بیشتر شود.'], yt: 'تمرین الفبای مچ پا' }
+    },
+    variants: {
+      easier: { letterDur: 3, txt: {
+        en: { label: 'Easier', rx: '1× through the alphabet, small & slow', note: 'Make small letters and go slowly. Stay in a pain-free range.' },
+        fa: { label: 'آسان‌تر', rx: 'یک بار الفبا، حروف کوچک و آهسته', note: 'حروف را کوچک و آهسته بنویسید و در دامنه بدون درد بمانید.' } } },
+      harder: { sets: 2, txt: {
+        en: { label: '2 rounds', rx: '2× through the alphabet per ankle' },
+        fa: { label: '۲ دور', rx: '۲ بار کل الفبا برای هر مچ' } } }
+    }
+  },
+  {
+    id: 'wallStraight', section: 'stretch', icon: '🧱', type: 'hold', perSide: true, sets: 3, hold: 30,
+    txt: {
+      en: { name: 'Straight-Knee Wall Calf Stretch', target: 'Upper calf (gastrocnemius)', rx: '30 s hold × 3 per side',
+        howTo: ['Stand facing a wall with both hands on it at shoulder height.', 'Step the leg you are stretching back about one stride.', 'Keep the BACK KNEE STRAIGHT and the HEEL FLAT on the floor, toes pointing forward.', 'Gently lean your hips forward until you feel a stretch in the upper calf.', 'Breathe slowly and hold — no bouncing.'],
+        tips: ['You should feel a gentle pull, never sharp pain.', '“Left side” = left leg is the back (stretching) leg.'], yt: 'straight knee wall calf stretch' },
+      fa: { name: 'کشش ساق با زانوی صاف (کنار دیوار)', target: 'عضله بالای ساق (گاستروکنمیوس)', rx: '۳۰ ثانیه نگه داشتن × ۳ بار برای هر طرف',
+        howTo: ['رو به دیوار بایستید و هر دو دست را در ارتفاع شانه روی دیوار بگذارید.', 'پایی را که می‌خواهید کشش دهید حدود یک قدم به عقب ببرید.', 'زانوی پای عقب را صاف و پاشنه را کاملاً روی زمین نگه دارید؛ پنجه رو به جلو باشد.', 'به آرامی لگن را به جلو ببرید تا کشش را در بالای ساق حس کنید.', 'آرام نفس بکشید و نگه دارید؛ فنری حرکت نکنید.'],
+        tips: ['باید یک کشش ملایم حس کنید، هرگز درد تیز.', '«سمت چپ» یعنی پای چپ، پای عقب (پای در حال کشش) است.'], yt: 'کشش عضله ساق پا کنار دیوار' }
+    },
+    variants: { easier: { anim: 'towelStraight', txt: {
+      en: { label: 'Seated towel', rx: 'Seated towel stretch · 30 s × 3 per side', note: 'Standing hurts? Do this seated with a towel instead.', howTo: TOWEL.en.straight },
+      fa: { label: 'نشسته با حوله', rx: 'کشش نشسته با حوله · ۳۰ ثانیه × ۳ برای هر طرف', note: 'اگر ایستادن درد دارد، این حرکت را نشسته و با حوله انجام دهید.', howTo: TOWEL.fa.straight } } } }
+  },
+  {
+    id: 'wallBent', section: 'stretch', icon: '🦵', type: 'hold', perSide: true, sets: 3, hold: 30,
+    txt: {
+      en: { name: 'Bent-Knee Wall Stretch', target: 'Lower calf (soleus) · Achilles · ankle mobility', rx: '30 s hold × 3 per side',
+        howTo: ['Start in the wall-stretch position, hands on the wall.', 'Step your back foot slightly closer to the wall.', 'BEND your back knee while keeping the heel glued to the floor.', 'Sink down gently until you feel the stretch low in the calf, near the Achilles / back of the ankle.', 'Hold steady and breathe.'],
+        tips: ['This one is felt lower down than the straight-knee stretch.', '“Left side” = left leg is the back (stretching) leg.'], yt: 'bent knee wall soleus stretch' },
+      fa: { name: 'کشش ساق با زانوی خم (کنار دیوار)', target: 'عضله پایین ساق (سولئوس) · تاندون آشیل · تحرک مچ', rx: '۳۰ ثانیه نگه داشتن × ۳ بار برای هر طرف',
+        howTo: ['در وضعیت کشش کنار دیوار قرار بگیرید و دست‌ها روی دیوار باشد.', 'پای عقب را کمی به دیوار نزدیک‌تر کنید.', 'زانوی پای عقب را خم کنید و پاشنه را محکم روی زمین نگه دارید.', 'به آرامی پایین بروید تا کشش را در پایین ساق، نزدیک تاندون آشیل و پشت مچ حس کنید.', 'ثابت نگه دارید و نفس بکشید.'],
+        tips: ['این کشش پایین‌تر از کشش با زانوی صاف حس می‌شود.', '«سمت چپ» یعنی پای چپ، پای عقب است.'], yt: 'کشش سولئوس زانو خم کنار دیوار' }
+    },
+    variants: { easier: { anim: 'towelBent', txt: {
+      en: { label: 'Seated towel', rx: 'Seated towel stretch (knee bent) · 30 s × 3 per side', note: 'Standing hurts? Do this seated with a towel instead.', howTo: TOWEL.en.bent },
+      fa: { label: 'نشسته با حوله', rx: 'کشش نشسته با حوله (زانو خم) · ۳۰ ثانیه × ۳ برای هر طرف', note: 'اگر ایستادن درد دارد، این حرکت را نشسته و با حوله انجام دهید.', howTo: TOWEL.fa.bent } } } }
+  },
+  {
+    id: 'calfRaise', section: 'strength', icon: '⬆️', type: 'paced', perSide: false, sets: 3, reps: 12, phaseDurs: [2, 1, 3],
+    txt: {
+      en: { name: 'Slow Calf Raises', target: 'Calf muscles · Achilles tendon', rx: '3 sets × 12 reps (2 s up · pause · 3 s down)',
+        phaseText: [{ short: 'Up', label: 'Rise up onto the balls of your feet' }, { short: 'Hold', label: 'Pause at the top' }, { short: 'Down', label: 'Lower slowly back down' }],
+        howTo: ['Stand holding the back of a chair or a wall for balance, feet hip-width apart.', 'Rise up onto the balls of your feet over 2 seconds.', 'Pause briefly at the top.', 'Lower back down slowly over 3 seconds.'],
+        tips: ['The slow lowering is the most important part for tendon strength.', 'Keep your weight over your big and second toes — don’t roll outward.'], yt: 'slow calf raises exercise' },
+      fa: { name: 'بالا آمدن آهسته روی پنجه', target: 'عضلات ساق · تاندون آشیل', rx: '۳ ست × ۱۲ تکرار (۲ ثانیه بالا · مکث · ۳ ثانیه پایین)',
+        phaseText: [{ short: 'بالا', label: 'روی پنجه‌ها بالا بیایید' }, { short: 'مکث', label: 'در بالا کمی مکث کنید' }, { short: 'پایین', label: 'آهسته پایین بیایید' }],
+        howTo: ['پشت یک صندلی یا کنار دیوار بایستید و برای تعادل آن را بگیرید؛ پاها به عرض لگن باز باشد.', 'در ۲ ثانیه روی پنجه‌ها بالا بیایید.', 'در بالا کمی مکث کنید.', 'در ۳ ثانیه آهسته پایین بیایید.'],
+        tips: ['پایین آمدن آهسته مهم‌ترین بخش برای تقویت تاندون است.', 'وزن بدن روی شست و انگشت دوم باشد؛ پا را به سمت بیرون نچرخانید.'], yt: 'تمرین بالا آمدن روی پنجه پا' }
+    },
+    variants: {
+      easier: { reps: 15, anim: 'calfSeated', txt: {
+        en: { label: 'Seated', rx: 'Seated · 3 sets × 15 reps', note: 'Sit in a chair with feet flat and lift your heels using the same slow tempo. Press your hands on your knees for a little extra resistance.' },
+        fa: { label: 'نشسته', rx: 'نشسته · ۳ ست × ۱۵ تکرار', note: 'روی صندلی بنشینید، کف پاها روی زمین، و پاشنه‌ها را با همان ریتم آهسته بالا ببرید. برای مقاومت بیشتر دست‌ها را روی زانوها فشار دهید.' } } },
+      harder: { perSide: true, reps: 10, anim: 'calfSingle', txt: {
+        en: { label: 'Single-leg', rx: 'Single-leg · 3 sets × 10 reps per side', note: 'Only once two-leg raises are completely pain-free. Hold your support lightly with one hand.' },
+        fa: { label: 'تک‌پا', rx: 'تک‌پا · ۳ ست × ۱۰ تکرار برای هر طرف', note: 'فقط وقتی که بالا آمدن با دو پا کاملاً بدون درد است. با یک دست تکیه‌گاه را به آرامی بگیرید.' } } }
+    }
+  },
+  {
+    id: 'scrunch', section: 'strength', icon: '🧺', type: 'paced', perSide: true, sets: 3, reps: 12, phaseDurs: [1.5, 1.5],
+    txt: {
+      en: { name: 'Towel Scrunches', target: 'Foot arch & ankle stabilisers', rx: '3 sets × 12 scrunches per foot',
+        phaseText: [{ short: 'Scrunch', label: 'Curl your toes to pull the towel in' }, { short: 'Relax', label: 'Relax and spread your toes' }],
+        howTo: ['Sit in a chair with a small towel laid flat on the floor under your bare foot.', 'Keep your heel on the floor.', 'Use your toes to scrunch and pull the towel toward you.', 'Relax, spread your toes and repeat. Flatten the towel again when it’s all bunched up.'],
+        tips: ['Put a book or water bottle on the far end of the towel to make it harder.'], yt: 'towel scrunches exercise' },
+      fa: { name: 'جمع کردن حوله با انگشتان پا', target: 'قوس کف پا و عضلات ثبات‌دهنده مچ', rx: '۳ ست × ۱۲ بار برای هر پا',
+        phaseText: [{ short: 'جمع', label: 'انگشتان را خم کنید و حوله را به سمت خود بکشید' }, { short: 'رها', label: 'شل کنید و انگشتان را باز کنید' }],
+        howTo: ['روی صندلی بنشینید و یک حوله کوچک را صاف زیر پای برهنه خود پهن کنید.', 'پاشنه را روی زمین نگه دارید.', 'با انگشتان پا حوله را جمع کنید و به سمت خود بکشید.', 'شل کنید، انگشتان را باز کنید و تکرار کنید. وقتی حوله کاملاً جمع شد، دوباره صافش کنید.'],
+        tips: ['برای سخت‌تر شدن، یک کتاب یا بطری آب روی سر دیگر حوله بگذارید.'], yt: 'تمرین جمع کردن حوله با انگشتان پا' }
+    },
+    variants: { easier: { sets: 2, reps: 10, txt: {
+      en: { label: 'Easier', rx: '2 sets × 10 per foot' },
+      fa: { label: 'آسان‌تر', rx: '۲ ست × ۱۰ بار برای هر پا' } } } }
+  },
+  {
+    id: 'iso', section: 'strength', icon: '✋', type: 'isometric', perSide: true, reps: 5, phaseDurs: [7, 3], dirKeys: ['out', 'in', 'up', 'down'],
+    txt: {
+      en: { name: '4-Way Isometric Ankle Presses', target: 'Ankle stabilisers in all four directions', rx: '7 s press at ~50% effort × 5 reps, in each of 4 directions, per side',
+        phaseText: [{ short: 'Press', label: 'Press at about 50% effort — the ankle stays still' }, { short: 'Relax', label: 'Relax' }],
+        directions: [
+          { name: 'Outside', label: 'Outside (eversion)', desc: 'Press the OUTER edge of your foot outward against a wall, table leg or your other foot.' },
+          { name: 'Inside', label: 'Inside (inversion)', desc: 'Press the INNER edge of your foot inward against a table leg or your other foot.' },
+          { name: 'Up', label: 'Up (dorsiflexion)', desc: 'Press the TOP of your foot upward against your other heel or the underside of something sturdy.' },
+          { name: 'Down', label: 'Down (plantarflexion)', desc: 'Press the BALL of your foot down into the floor or against your other foot.' }],
+        howTo: ['Sit on a chair with your foot flat on the floor.', 'Press your foot against a fixed object (wall, sturdy table leg, or your other foot) in the direction shown.', 'Push at about 50% effort — the ankle should NOT actually move.', 'Hold, then relax. The app walks you through all 4 directions.'],
+        tips: ['Isometrics are usually well tolerated even when the ankle is sore — keep the effort comfortable.'], yt: 'isometric ankle exercises 4 way' },
+      fa: { name: 'فشار ایزومتریک مچ در ۴ جهت', target: 'عضلات ثبات‌دهنده مچ در هر چهار جهت', rx: '۷ ثانیه فشار با حدود ۵۰٪ توان × ۵ تکرار، در هر ۴ جهت، برای هر طرف',
+        phaseText: [{ short: 'فشار', label: 'با حدود ۵۰٪ توان فشار دهید؛ مچ حرکت نمی‌کند' }, { short: 'رها', label: 'شل کنید' }],
+        directions: [
+          { name: 'بیرون', label: 'فشار به بیرون', desc: 'لبه بیرونی پا را به سمت بیرون، به دیوار، پایه میز یا پای دیگرتان فشار دهید.' },
+          { name: 'داخل', label: 'فشار به داخل', desc: 'لبه داخلی پا را به سمت داخل، به پایه میز یا پای دیگرتان فشار دهید.' },
+          { name: 'بالا', label: 'فشار به بالا', desc: 'روی پا را به سمت بالا، به پاشنه پای دیگر یا زیر یک وسیله محکم فشار دهید.' },
+          { name: 'پایین', label: 'فشار به پایین', desc: 'جلوی کف پا را به سمت پایین، به زمین یا پای دیگرتان فشار دهید.' }],
+        howTo: ['روی صندلی بنشینید و کف پا روی زمین باشد.', 'پا را در جهتی که نشان داده می‌شود به یک جسم ثابت (دیوار، پایه محکم میز یا پای دیگرتان) فشار دهید.', 'با حدود ۵۰٪ توان فشار دهید؛ مچ نباید واقعاً حرکت کند.', 'نگه دارید و سپس شل کنید. برنامه شما را در هر ۴ جهت راهنمایی می‌کند.'],
+        tips: ['تمرین‌های ایزومتریک معمولاً حتی وقتی مچ کمی درد دارد هم قابل تحمل هستند؛ فشار را در حد راحت نگه دارید.'], yt: 'تمرین ایزومتریک مچ پا' }
+    },
+    variants: { easier: { reps: 3, phaseDurs: [5, 3], txt: {
+      en: { label: 'Easier', rx: '5 s press at ~30% effort × 3 reps per direction', phaseText: [{ short: 'Press', label: 'Press gently at about 30% effort' }, { short: 'Relax', label: 'Relax' }] },
+      fa: { label: 'آسان‌تر', rx: '۵ ثانیه فشار با حدود ۳۰٪ توان × ۳ تکرار در هر جهت', phaseText: [{ short: 'فشار', label: 'آرام و با حدود ۳۰٪ توان فشار دهید' }, { short: 'رها', label: 'شل کنید' }] } } } }
+  },
+  {
+    id: 'balance', section: 'strength', icon: '🧍', type: 'hold', perSide: true, sets: 3, hold: 30,
+    txt: {
+      en: { name: 'Single-Leg Balance', target: 'Balance · ankle stability · proprioception', rx: '30 s hold × 3 per side',
+        howTo: ['Stand next to a counter or sturdy chair, touching it lightly if needed.', 'Lift your opposite foot off the floor.', 'Balance on the working ankle with a slight bend in your knee.', 'Keep your eyes on a fixed point in front of you.'],
+        tips: ['“Left side” = standing on your left foot.'], yt: 'single leg balance ankle exercise' },
+      fa: { name: 'تعادل روی یک پا', target: 'تعادل · ثبات مچ · حس عمقی', rx: '۳۰ ثانیه نگه داشتن × ۳ بار برای هر طرف',
+        howTo: ['کنار کابینت یا یک صندلی محکم بایستید و در صورت نیاز آن را به آرامی لمس کنید.', 'پای مقابل را از زمین بلند کنید.', 'روی مچ پای در حال تمرین تعادل خود را حفظ کنید و زانو را کمی خم نگه دارید.', 'به یک نقطه ثابت روبه‌روی خود نگاه کنید.'],
+        tips: ['«سمت چپ» یعنی روی پای چپ می‌ایستید.'], yt: 'تمرین تعادل روی یک پا' }
+    },
+    variants: {
+      easier: { hold: 20, txt: {
+        en: { label: 'Easier', rx: '20 s × 3 per side, fingertips on support', note: 'Keep your fingertips on the counter the whole time.' },
+        fa: { label: 'آسان‌تر', rx: '۲۰ ثانیه × ۳ برای هر طرف، با نوک انگشتان روی تکیه‌گاه', note: 'در تمام مدت نوک انگشتان دست را روی کابینت نگه دارید.' } } },
+      harder: { anim: 'balanceFree', txt: {
+        en: { label: 'Harder', rx: '30 s × 3 per side — no hands / eyes closed', note: 'Try without touching the support, then with eyes closed, or standing on a folded towel or pillow. Stay right next to the support for safety.' },
+        fa: { label: 'سخت‌تر', rx: '۳۰ ثانیه × ۳ برای هر طرف، بدون دست / با چشم بسته', note: 'اول بدون لمس تکیه‌گاه، بعد با چشم بسته، یا روی یک حوله تاشده یا بالش بایستید. برای ایمنی کنار تکیه‌گاه بمانید.' } } }
+    }
+  }
+];
+const EX = id => EXERCISES.find(e => e.id === id);
+function getEx(id, variant) {
+  const b = EX(id);
+  const L = b.txt[lang] || b.txt.en;
+  let ex = { ...b, ...L, variant: 'standard', variantLabel: t('standard') };
+  const v = variant && variant !== 'standard' && b.variants && b.variants[variant];
+  if (v) { const VL = v.txt[lang] || v.txt.en; ex = { ...ex, ...v, ...VL, variant, variantLabel: VL.label }; }
+  if (ex.alphabet) ex.phases = LETTERS[lang].map(l => ({ short: l, label: t('traceLetter', { l }), dur: ex.letterDur }));
+  else if (ex.phaseDurs) ex.phases = ex.phaseDurs.map((d, i) => ({ dur: d, short: ex.phaseText[i].short, label: ex.phaseText[i].label }));
+  delete ex.txt;
+  return ex;
+}
+
+/* ================= demo animations (SVG) ================= */
+const SPL3 = '.42 0 .58 1;0 0 1 1;.42 0 .58 1';
+const splines = n => Array(n).fill('.45 0 .55 1').join(';');
+const svgWrap = (inner, w = 240, h = 160) => `<svg class="demo" style="direction:ltr" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect class="bg" x="0" y="0" width="${w}" height="${h}" rx="12"/>${inner}</svg>`;
+const floor = (y = 148) => `<line class="floor" x1="0" y1="${y}" x2="240" y2="${y}"/>`;
+const pulse = (dur, vals = '.15;.65;.15', kt = '0;.5;1') => `<animate attributeName="opacity" values="${vals}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/>`;
+const rot = (values, kt, dur) => `<animateTransform attributeName="transform" type="rotate" values="${values}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines="${splines(kt.split(';').length - 1)}"/>`;
+function anim4(attr, a, b, dur, kt) { return a === b ? '' : `<animate attributeName="${attr}" values="${a};${b};${b};${a}" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines="${SPL3}"/>`; }
+function arrow(x1, y1, x2, y2) {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 7;
+  const p = s => `${(x2 - h * Math.cos(a + s)).toFixed(1)},${(y2 - h * Math.sin(a + s)).toFixed(1)}`;
+  return `<line class="arrow" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/><polygon class="arrowhead" points="${x2},${y2} ${p(0.5)} ${p(-0.5)}"/>`;
+}
+// Stick figure that moves between pose A and pose B (A → B → hold → A)
+function poseSVG({ A, B, segs, hl = [], head = 'HEAD', dur = 5, kt = '0;0.35;0.75;1', scene = '' }) {
+  B = Object.assign({}, A, B);
+  const line = (j1, j2, cls, extra = '') => {
+    const [x1, y1] = A[j1], [x2, y2] = A[j2], [bx1, by1] = B[j1], [bx2, by2] = B[j2];
+    return `<line class="${cls}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${anim4('x1', x1, bx1, dur, kt)}${anim4('y1', y1, by1, dur, kt)}${anim4('x2', x2, bx2, dur, kt)}${anim4('y2', y2, by2, dur, kt)}${extra}</line>`;
+  };
+  let s = scene;
+  hl.forEach(([j1, j2]) => { s += line(j1, j2, 'hl', `<animate attributeName="opacity" values=".2;.8;.8;.2" keyTimes="${kt}" dur="${dur}s" repeatCount="indefinite"/>`); });
+  segs.forEach(([j1, j2, cls]) => { s += line(j1, j2, cls || 'lim'); });
+  if (head) { const [x, y] = A[head], [bx, by] = B[head]; s += `<circle class="head" cx="${x}" cy="${y}" r="11">${anim4('cx', x, bx, dur, kt)}${anim4('cy', y, by, dur, kt)}</circle>`; }
+  return svgWrap(s);
+}
+const wallScene = `<rect class="wall" x="200" y="0" width="40" height="160"/>` + floor();
+
+const DEMOS = {
+  pumps: () => svgWrap(
+    floor(124) +
+    `<path class="dash" d="M126,36 A64,64 0 0,1 205,64"/>` +
+    `<path class="skin" d="M0,78 C60,77 110,84 146,86 L152,108 C110,112 70,116 0,108 Z"/>` +
+    `<circle class="glow" cx="150" cy="97" r="13">${pulse(3)}</circle>` +
+    `<g transform="translate(150,97)"><g>${rot('-20;38;-20', '0;.5;1', 3)}<path class="skin" d="M-8,-8 L4,-48 Q8,-56 15,-50 L16,-12 Q18,10 6,14 Q-6,16 -10,6 Z"/></g></g>`),
+
+  alphabet: () => {
+    const p = lang === 'fa' ? 'M222,84 Q226,116 194,116 Q164,116 164,84' : 'M168,128 L192,58 L216,128 M178,102 L206,102';
+    const dot = lang === 'fa' ? `<circle cx="194" cy="134" r="4" fill="#f97316"/>` : '';
+    return svgWrap(
+      `<path class="dash" d="${p}"/>${dot}` +
+      `<path class="trace" d="${p}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;0;0" keyTimes="0;.85;1" dur="3s" repeatCount="indefinite"/></path>` +
+      `<circle r="5.5" fill="#f97316"><animateMotion path="${p}" dur="3s" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear" repeatCount="indefinite"/></circle>` +
+      `<path class="skin" d="M84,0 L118,0 C118,40 116,78 114,100 L94,102 C86,70 76,36 84,0 Z"/>` +
+      `<g transform="translate(104,100)"><g>${rot('0;-14;10;0', '0;.35;.7;1', 3)}<path class="skin" d="M-10,-6 L38,0 Q50,2 48,12 L8,16 Q-8,18 -12,6 Z"/><circle cx="46" cy="7" r="4.5" fill="#f97316"/></g></g>`);
+  },
+
+  wallStraight: () => poseSVG({
+    scene: wallScene,
+    A: { BH: [62, 146], BT: [86, 146], BA: [68, 139], FH: [146, 146], FT: [170, 146], FA: [150, 139], H: [110, 92], K: [148, 116], S: [140, 52], E: [170, 60], W: [198, 62], HEAD: [151, 37], C: [88, 118] },
+    B: { H: [124, 96], K: [156, 114], S: [157, 59], E: [181, 64], HEAD: [168, 44], C: [94, 120] },
+    segs: [['BH', 'BT'], ['BA', 'H'], ['FH', 'FT'], ['FA', 'K'], ['K', 'H'], ['H', 'S'], ['S', 'E'], ['E', 'W']],
+    hl: [['C', 'BA']]
+  }),
+
+  wallBent: () => poseSVG({
+    scene: wallScene,
+    A: { BH: [90, 146], BT: [112, 146], BA: [95, 139], FH: [152, 146], FT: [176, 146], FA: [156, 139], H: [118, 90], BK: [110, 116], K: [160, 112], S: [150, 50], E: [176, 58], W: [198, 62], HEAD: [160, 35], C: [104, 126] },
+    B: { H: [126, 104], BK: [127, 121], K: [166, 117], S: [160, 62], E: [183, 66], HEAD: [171, 47], C: [114, 128] },
+    segs: [['BH', 'BT'], ['BA', 'BK'], ['BK', 'H'], ['FH', 'FT'], ['FA', 'K'], ['K', 'H'], ['H', 'S'], ['S', 'E'], ['E', 'W']],
+    hl: [['C', 'BA']]
+  }),
+
+  towelStraight: () => poseSVG({
+    scene: floor(134),
+    A: { H: [56, 124], K: [124, 126], AK: [186, 127], T: [198, 98], HL: [184, 133], S: [66, 74], HEAD: [70, 58], E: [96, 96], W: [124, 98], C1: [136, 127], C2: [176, 127] },
+    B: { T: [190, 96], S: [60, 76], HEAD: [63, 60], E: [88, 94], W: [112, 94] },
+    segs: [['H', 'K'], ['K', 'AK'], ['AK', 'T'], ['AK', 'HL'], ['H', 'S'], ['S', 'E'], ['E', 'W'], ['W', 'T', 'towel']],
+    hl: [['C1', 'C2']]
+  }),
+
+  towelBent: () => poseSVG({
+    scene: floor(134),
+    A: { H: [56, 124], K: [120, 104], AK: [184, 124], T: [196, 96], HL: [182, 131], S: [66, 74], HEAD: [70, 58], E: [96, 94], W: [122, 94], C1: [155, 115], C2: [178, 122] },
+    B: { T: [187, 94], S: [60, 76], HEAD: [63, 60], E: [88, 92], W: [110, 90] },
+    segs: [['H', 'K'], ['K', 'AK'], ['AK', 'T'], ['AK', 'HL'], ['H', 'S'], ['S', 'E'], ['E', 'W'], ['W', 'T', 'towel']],
+    hl: [['C1', 'C2']]
+  }),
+
+  calfRaise: (single = false) => {
+    const A = { T: [124, 146], HL: [100, 146], AK: [104, 139], K: [107, 108], H: [104, 80], S: [106, 42], HEAD: [108, 26], E: [132, 62], W: [170, 68], C1: [106, 116], C2: [105, 130] };
+    const B = { HL: [107, 135], AK: [111, 127], K: [112, 96], H: [107, 68], S: [109, 30], HEAD: [111, 14], E: [136, 52], W: [170, 60], C1: [111, 104], C2: [111, 118] };
+    const segs = [['HL', 'T'], ['AK', 'K'], ['K', 'H'], ['H', 'S'], ['S', 'E'], ['E', 'W']];
+    if (single) { A.LK = [96, 110]; A.LA = [80, 122]; B.LK = [99, 98]; B.LA = [83, 110]; segs.push(['H', 'LK'], ['LK', 'LA']); }
+    return poseSVG({
+      scene: floor() + `<line class="furn" x1="172" y1="62" x2="172" y2="148"/><line class="furn" x1="172" y1="108" x2="214" y2="108"/><line class="furn" x1="214" y1="108" x2="214" y2="148"/>`,
+      A, B, segs, hl: [['C1', 'C2']], dur: 6, kt: '0;0.333;0.5;1'
+    });
+  },
+  calfSingle: () => DEMOS.calfRaise(true),
+
+  calfSeated: () => poseSVG({
+    scene: floor() + `<line class="furn" x1="48" y1="104" x2="112" y2="104"/><line class="furn" x1="52" y1="104" x2="52" y2="148"/><line class="furn" x1="108" y1="104" x2="108" y2="148"/><line class="furn" x1="52" y1="104" x2="46" y2="48"/>`,
+    A: { T: [164, 146], HL: [138, 146], AK: [142, 139], K: [142, 98], H: [88, 96], S: [84, 52], HEAD: [84, 36], E: [108, 80], W: [136, 94], C1: [142, 110], C2: [142, 128] },
+    B: { HL: [144, 136], AK: [147, 128], K: [145, 88], E: [110, 72], W: [139, 84], C1: [146, 99], C2: [147, 118] },
+    segs: [['HL', 'T'], ['AK', 'K'], ['K', 'H'], ['H', 'S'], ['S', 'E'], ['E', 'W']],
+    hl: [['C1', 'C2']], dur: 6, kt: '0;0.333;0.5;1'
+  }),
+
+  scrunch: () => {
+    let stripes = '';
+    for (let x = 132; x <= 228; x += 12) stripes += `<line x1="${x}" y1="141" x2="${x}" y2="146" stroke="#4fa598" stroke-width="2"/>`;
+    return svgWrap(
+      floor() +
+      `<rect x="118" y="140" width="114" height="7" rx="2" fill="#8fd3c7"/>` +
+      `<g><animateTransform attributeName="transform" type="translate" values="0 0;-12 0;-12 0" keyTimes="0;.5;1" dur="3s" repeatCount="indefinite"/>${stripes}</g>` +
+      `<path class="skin" d="M76,0 L106,0 L104,108 Q112,127 140,130 L141,146 L84,146 Q70,146 72,130 L78,108 Z"/>` +
+      `<ellipse class="glow" cx="112" cy="143" rx="16" ry="4">${pulse(3, '.7;.15;.7')}</ellipse>` +
+      `<g transform="translate(140,138)"><g>${rot('0;28;0', '0;.5;1', 3)}<path class="skin" d="M0,-8 L20,-4 Q27,0 21,6 L0,8 Z"/></g></g>`);
+  },
+
+  balance: (free = false) => {
+    const P = { HL: [104, 146], T: [128, 146], AK: [110, 139], K: [113, 110], H: [110, 80], LK: [104, 112], LA: [82, 104], LF: [76, 111], S: [110, 42], HEAD: [112, 26],
+      E: free ? [124, 66] : [140, 62], W: free ? [130, 86] : [182, 79] };
+    const seg = (a, b, c = 'lim') => `<line class="${c}" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`;
+    const fig = `<circle class="glow" cx="110" cy="139" r="11">${pulse(4)}</circle>` + seg('K', 'AK', 'hl') +
+      [['HL', 'T'], ['AK', 'K'], ['K', 'H'], ['H', 'LK'], ['LK', 'LA'], ['LA', 'LF'], ['H', 'S'], ['S', 'E'], ['E', 'W']].map(x => seg(...x)).join('') +
+      `<circle class="head" cx="${P.HEAD[0]}" cy="${P.HEAD[1]}" r="11"/>`;
+    return svgWrap(`<rect class="wall" x="184" y="80" width="56" height="68"/><line class="furn" x1="182" y1="80" x2="240" y2="80"/>` + floor() +
+      `<g>${rot('-2.5 110 146;2.5 110 146;-2.5 110 146', '0;.5;1', 4)}${fig}</g>`);
+  },
+  balanceFree: () => DEMOS.balance(true)
+};
+
+// Isometric: one panel per direction (120×80 units)
+function isoPanel(key, opacityAnim) {
+  const topFoot = `<path class="skin" d="M50,70 Q42,58 44,40 Q45,20 56,16 Q70,16 72,34 Q74,56 66,70 Q58,76 50,70 Z"/>` +
+    [[50, 15, 5], [57, 11, 3.6], [63, 11.5, 3.2], [68, 14, 2.9], [72, 19, 2.6]].map(([x, y, r]) => `<circle class="skin" cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  const sideFoot = `<line class="floor" x1="0" y1="71" x2="120" y2="71"/><path class="skin" d="M34,0 L52,0 L52,44 Q56,56 84,58 Q98,60 98,66 Q98,70 92,70 L36,70 Q28,70 30,58 Z"/>`;
+  const block = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#9fb3af"/>`;
+  let base = '', act = '';
+  if (key === 'out') { base = topFoot + block(80, 22, 10, 44); act = `<ellipse class="glow" cx="72" cy="44" rx="5" ry="14"/>` + arrow(58, 44, 78, 44); }
+  if (key === 'in') { base = topFoot + block(30, 22, 10, 44); act = `<ellipse class="glow" cx="45" cy="44" rx="5" ry="14"/>` + arrow(60, 44, 42, 44); }
+  if (key === 'up') { base = sideFoot + block(64, 30, 38, 8); act = `<ellipse class="glow" cx="82" cy="57" rx="13" ry="4"/>` + arrow(82, 56, 82, 41); }
+  if (key === 'down') { base = sideFoot; act = `<ellipse class="glow" cx="82" cy="70" rx="15" ry="3.5"/>` + arrow(82, 46, 82, 66); }
+  return base + `<g>${opacityAnim}${act}</g>`;
+}
+function isoSingle(key, press = 7, relax = 3) {
+  const p = press / (press + relax);
+  const a = `<animate attributeName="opacity" values=".2;1;1;.2;.2" keyTimes="0;.06;${(p - 0.04).toFixed(3)};${p.toFixed(3)};1" dur="${press + relax}s" repeatCount="indefinite"/>`;
+  return svgWrap(isoPanel(key, a), 120, 80);
+}
+function isoGrid() {
+  const names = (EX('iso').txt[lang] || EX('iso').txt.en).directions;
+  const pos = [[0, 0], [120, 0], [0, 80], [120, 80]];
+  let s = '';
+  ['out', 'in', 'up', 'down'].forEach((k, i) => {
+    const a0 = i / 4, a1 = (i + 1) / 4;
+    const a = `<animate attributeName="opacity" values=".12;.12;1;1;.12;.12" keyTimes="0;${a0};${Math.min(a0 + 0.03, a1)};${Math.max(a1 - 0.03, a0)};${a1};1" dur="8s" repeatCount="indefinite"/>`;
+    s += `<g transform="translate(${pos[i][0]},${pos[i][1]})">${isoPanel(k, a)}<text class="cap" x="${lang === 'fa' ? 114 : 6}" y="13" text-anchor="${lang === 'fa' ? 'end' : 'start'}" direction="ltr">${names[i].name}</text></g>`;
+  });
+  s += `<line x1="120" y1="0" x2="120" y2="160" stroke="#fff" stroke-width="2"/><line x1="0" y1="80" x2="240" y2="80" stroke="#fff" stroke-width="2"/>`;
+  return svgWrap(s);
+}
+function demoFor(ex, st) {
+  if (ex.id === 'iso') {
+    const d = st && st.kind !== 'prep' && (st.dir || st.nextDir);
+    return d ? isoSingle(d.key, ex.phases[0].dur, ex.phases[1].dur) : isoGrid();
+  }
+  const fn = DEMOS[ex.anim || ex.id];
+  return fn ? fn() : '';
+}
+
+/* ================= state ================= */
+let history = store.get('history', []);
+let variants = store.get('variants', {});
+let todaySel = null;
+let W = null;
+const saveSettings = () => store.set('settings', settings);
+const saveHistory = () => store.set('history', history);
+
+/* ================= audio & voice ================= */
+let actx = null;
+function unlockAudio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) {} }
+function beep(freq = 880, dur = 0.12, vol = 0.18) {
+  if (!settings.sound || !actx) return;
+  try {
+    const o = actx.createOscillator(), g = actx.createGain(), tt = actx.currentTime;
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, tt); g.gain.exponentialRampToValueAtTime(0.0001, tt + dur);
+    o.connect(g); g.connect(actx.destination); o.start(tt); o.stop(tt + dur + 0.02);
+  } catch (e) {}
+}
+function findVoice() { try { return speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith(lang)); } catch (e) { return null; } }
+function say(text, interrupt = true) {
+  if (!settings.voice || !('speechSynthesis' in window)) return;
+  try {
+    const voice = findVoice();
+    if (!voice && lang === 'fa') return; // no Persian voice on this device
+    if (interrupt) speechSynthesis.cancel();
+    else if (speechSynthesis.speaking) return;
+    const u = new SpeechSynthesisUtterance(text);
+    if (voice) u.voice = voice;
+    u.lang = lang === 'fa' ? 'fa-IR' : 'en-US'; u.rate = 1.0;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+let wakeLock = null;
+async function requestWake() { if (!settings.wake || wakeLock) return; try { if (navigator.wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {} }
+function releaseWake() { try { wakeLock && wakeLock.release(); } catch (e) {} wakeLock = null; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && W && W.running) requestWake(); });
+
+/* ================= modal ================= */
+function showModal({ title, html = '', buttons = [{ label: t('ok'), cls: 'primary' }], onOpen, dismissable = true, onDismiss }) {
+  const box = $('#modal-box');
+  box.innerHTML = `<h3>${title}</h3><div class="modal-body">${html}</div><div class="modal-btns"></div>`;
+  const bw = box.querySelector('.modal-btns');
+  buttons.forEach(b => {
+    const el = document.createElement('button');
+    el.className = 'btn ' + (b.cls || ''); el.textContent = b.label;
+    el.onclick = () => { hideModal(); b.onClick && b.onClick(); };
+    bw.appendChild(el);
+  });
+  const wrap = $('#modal');
+  wrap.classList.remove('hidden');
+  wrap.onclick = e => { if (e.target === wrap && dismissable) { hideModal(); onDismiss && onDismiss(); } };
+  box.scrollTop = 0;
+  onOpen && onOpen(box);
+}
+function hideModal() { $('#modal').classList.add('hidden'); }
+const modalOpen = () => !$('#modal').classList.contains('hidden');
+
+function painCheck(title, question, startVal, cb) {
+  let val = startVal == null ? 0 : startVal;
+  const faces = ['😀', '🙂', '🙂', '😐', '😕', '😕', '😣', '😣', '😖', '😫', '😭'];
+  const label = p => p === 0 ? t('pNone') : p <= 3 ? t('pMild') : p <= 6 ? t('pMod') : t('pSev');
+  showModal({
+    title, dismissable: false,
+    html: `<p>${question}</p><div class="pain"><div class="pain-face" id="pf"></div><div class="pain-val"><b id="pv"></b>${t('outOf10')} · <span id="pl"></span></div>
+      <input type="range" min="0" max="10" step="1" value="${val}" id="pr"><div class="pain-scale"><span>${t('scale0')}</span><span>${t('scale10')}</span></div></div>`,
+    buttons: [{ label: t('cont'), cls: 'primary', onClick: () => cb(val) }],
+    onOpen: () => {
+      const r = $('#pr');
+      const upd = () => { val = +r.value; $('#pf').textContent = faces[val]; $('#pv').textContent = nf(val); $('#pv').style.color = painColor(val); $('#pl').textContent = label(val); };
+      r.oninput = upd; upd();
+    }
+  });
+}
+
+/* ================= recommendations ================= */
+function strengthStatus() {
+  const sDays = new Set(history.filter(h => h.strength).map(h => dayKey(new Date(h.date))));
+  const today = dayKey(new Date()), yesterday = dayKey(daysAgo(1));
+  let week = 0; for (let i = 0; i < 7; i++) if (sDays.has(dayKey(daysAgo(i)))) week++;
+  if (sDays.has(today)) return { kind: 'done', recommend: false, week, icon: '✅', title: t('recDoneT'), text: t('recDoneX') };
+  if (sDays.has(yesterday)) return { kind: 'rest', recommend: false, week, icon: '🌿', title: t('recRestT'), text: t('recRestX') };
+  if (week >= 4) return { kind: 'rest', recommend: false, week, icon: '🌿', title: t('recWeekT'), text: t('recWeekX', { n: week }) };
+  return { kind: 'go', recommend: true, week, icon: '💪', title: t('recGoT'), text: t('recGoX', { n: week }) };
+}
+function initTodaySel() {
+  const r = strengthStatus();
+  todaySel = {};
+  EXERCISES.forEach(e => { todaySel[e.id] = e.section !== 'strength' || r.recommend; });
+}
+const currentSel = () => EXERCISES.filter(e => todaySel[e.id]).map(e => ({ id: e.id, variant: variants[e.id] || 'standard' }));
+function sessionKey(sel) {
+  const secs = new Set(sel.map(s => EX(s.id).section));
+  if (sel.length === EXERCISES.length) return 'full';
+  if (sel.length === 1) return 'single:' + sel[0].id;
+  if (!secs.has('strength') && sel.length === 4) return 'daily';
+  if (secs.size === 1 && secs.has('strength') && sel.length === 4) return 'strength';
+  return 'custom';
+}
+const labelOf = key => key.startsWith('single:') ? getEx(key.slice(7)).name : t('label_' + key);
+const recLabel = h => h.labelKey ? labelOf(h.labelKey) : (h.label || '');
+
+/* ================= step builder ================= */
+function buildSteps(sel) {
+  const steps = [];
+  sel.forEach(s => {
+    const ex = getEx(s.id, s.variant);
+    steps.push({ kind: 'prep', ex, dur: settings.prep });
+    const sides = ex.perSide ? ['L', 'R'] : [null];
+    sides.forEach((side, si) => {
+      const blocks = ex.type === 'isometric'
+        ? ex.directions.map((d, i) => ({ set: i + 1, total: ex.directions.length, dir: { ...d, key: ex.dirKeys[i] } }))
+        : Array.from({ length: ex.sets }, (_, i) => ({ set: i + 1, total: ex.sets }));
+      blocks.forEach((b, bi) => {
+        const w = { kind: ex.type === 'hold' ? 'hold' : 'paced', work: true, ex, side, set: b.set, totalSets: b.total, dir: b.dir };
+        if (w.kind === 'hold') w.dur = ex.hold;
+        else { w.phases = ex.phases; w.reps = ex.reps; w.cycle = ex.phases.reduce((a, p) => a + p.dur, 0); w.dur = w.cycle * w.reps; }
+        steps.push(w);
+        if (bi < blocks.length - 1) {
+          const nb = blocks[bi + 1];
+          steps.push({ kind: 'rest', ex, side, dur: ex.type === 'isometric' ? Math.min(10, settings.rest) : settings.rest, nextSet: nb.set, totalSets: nb.total, nextDir: nb.dir });
+        }
+      });
+      if (side && si === 0) steps.push({ kind: 'switch', ex, side: 'R', dur: 8 });
+    });
+  });
+  return steps;
+}
+const estimate = sel => buildSteps(sel).reduce((a, s) => a + s.dur, 0);
+
+/* ================= language & shell ================= */
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+  document.title = t('docTitle');
+  $('#brand').textContent = t('appName');
+  const active = ($('.tabbar button.active') || {}).dataset?.view || 'home';
+  $('#tabbar').innerHTML = [['home', '🏠', 'tabToday'], ['library', '📖', 'tabEx'], ['progress', '📈', 'tabProgress'], ['settings', '⚙️', 'tabSettings']]
+    .map(([v, ic, k]) => `<button data-view="${v}" class="${v === active ? 'active' : ''}"><span>${ic}</span>${t(k)}</button>`).join('');
+}
+$('#tabbar').addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) showView(b.dataset.view); });
+
+function showView(name) {
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+  $$('.tabbar button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  $('#start-bar') && $('#start-bar').classList.toggle('hidden', name !== 'home');
+  if (name === 'home') renderHome();
+  if (name === 'library') renderLibrary();
+  if (name === 'progress') renderProgress();
+  if (name === 'settings') renderSettings();
+  window.scrollTo(0, 0);
+}
+
+function exDetailHTML(id) {
+  const b = EX(id), L = b.txt[lang] || b.txt.en, sec = SECTIONS[b.section];
+  const vars = b.variants ? Object.values(b.variants).map(v => v.txt[lang] || v.txt.en) : [];
+  const shown = getEx(id, variants[id]);
+  return `<div class="detail">
+    <div class="demo-box">${demoFor(shown)}</div>
+    <div class="muted">${sec.icon} ${t(sec.name)} · ${t(sec.freq)}</div>
+    <h4>${t('hTargets')}</h4><div>${L.target}</div>
+    <h4>${t('hRx')}</h4><div class="rx">${L.rx}</div>
+    <h4>${t('hHow')}</h4><ol>${L.howTo.map(s => `<li>${s}</li>`).join('')}</ol>
+    ${L.directions ? `<h4>${t('hDirs')}</h4><ul>${L.directions.map(d => `<li><b>${d.label}:</b> ${d.desc}</li>`).join('')}</ul>` : ''}
+    ${L.tips ? `<h4>${t('hTips')}</h4><ul>${L.tips.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
+    ${vars.length ? `<h4>${t('hVariants')}</h4>${vars.map(v => `<div class="var-item"><b>${v.label}</b> — ${v.rx}${v.note ? `<div class="muted">${v.note}</div>` : ''}${v.howTo ? `<ol>${v.howTo.map(s => `<li>${s}</li>`).join('')}</ol>` : ''}</div>`).join('')}` : ''}
+    <a class="yt" href="https://www.youtube.com/results?search_query=${encodeURIComponent(L.yt)}" target="_blank" rel="noopener">${t('ytLink')}</a>
+  </div>`;
+}
+function openExInfo(id) {
+  showModal({
+    title: `${EX(id).icon} ${getEx(id).name}`, html: exDetailHTML(id),
+    buttons: [{ label: t('practise'), cls: 'primary', onClick: () => startWorkout([{ id, variant: variants[id] || 'standard' }]) }, { label: t('close'), cls: 'ghost' }]
+  });
+}
+
+/* Home */
+function renderHome() {
+  if (!todaySel) initTodaySel();
+  const r = strengthStatus();
+  const h = new Date().getHours();
+  const greet = h < 12 ? t('morning') : h < 18 ? t('afternoon') : t('evening');
+  const todayCount = history.filter(x => dayKey(new Date(x.date)) === dayKey(new Date())).length;
+  const last = history[history.length - 1];
+  let tip = '';
+  if (last && last.painAfter != null) {
+    const recent = (Date.now() - new Date(last.date)) < 2 * 86400000;
+    if (recent && (last.painAfter >= 7 || last.painAfter - last.painBefore >= 3)) tip = `<div class="tip bad">${t('tipBad', { a: last.painBefore, b: last.painAfter })}</div>`;
+    else if (recent && last.painAfter > 3) tip = `<div class="tip">${t('tipMild', { b: last.painAfter })}</div>`;
+  }
+  const sel = currentSel();
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) && !window.navigator.standalone && !store.get('hideIosTip', false);
+  const iosTip = isIOS ? `<div class="tip" style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><span>${t('iosInstall')}</span><button class="icon-btn sm" data-act="hide-ios" aria-label="✕">✕</button></div>` : '';
+  let html = `<div class="hello"><h1>${greet} 👋</h1><p>${new Date().toLocaleDateString(locale(), { weekday: 'long', day: 'numeric', month: 'long' })} · ${todayCount ? t('sessionsToday', { n: todayCount }) : t('noSessionsToday')}</p></div>
+    ${iosTip}
+    <div class="card rec ${r.kind}"><div class="rec-icon">${r.icon}</div><div><b>${r.title}</b><p>${r.text}</p></div></div>
+    ${tip}
+    <div class="presets">
+      <button class="chip" data-preset="daily">${t('preDaily')}</button>
+      <button class="chip" data-preset="full">${t('preFull')}</button>
+      <button class="chip" data-preset="strength">${t('preStrength')}</button>
+      <button class="chip" data-preset="none">${t('preClear')}</button>
+    </div>`;
+  Object.entries(SECTIONS).forEach(([key, sec]) => {
+    html += `<div class="sec-h"><span>${sec.icon} ${t(sec.name)}</span><small>${t(sec.freq)}</small></div>`;
+    EXERCISES.filter(e => e.section === key).forEach(e => {
+      const v = variants[e.id] || 'standard';
+      const ex = getEx(e.id, v);
+      const on = todaySel[e.id];
+      const seg = e.variants ? `<div class="seg">${[['standard', t('standard')], ...Object.entries(e.variants).map(([k, o]) => [k, (o.txt[lang] || o.txt.en).label])].map(([k, l]) => `<button data-var="${e.id}:${k}" class="${k === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : '';
+      html += `<div class="ex-row ${on ? 'on' : ''}">
+        <label class="chk"><input type="checkbox" data-toggle="${e.id}" ${on ? 'checked' : ''} aria-label="${t('include')} ${ex.name}"><span></span></label>
+        <div class="thumb" data-info="${e.id}">${demoFor(ex)}</div>
+        <div class="ex-main"><div class="ex-title" data-info="${e.id}">${ex.name}</div>
+        <div class="ex-rx">${ex.rx}</div><span class="info-link" data-info="${e.id}">${t('howLink')}</span>${seg}</div></div>`;
+    });
+  });
+  html += `<div class="safety" style="margin-top:18px">${t('painRule')}</div>`;
+  $('#view-home').innerHTML = html;
+
+  let bar = $('#start-bar');
+  if (!bar) {
+    bar = document.createElement('div'); bar.id = 'start-bar'; bar.className = 'start-bar';
+    document.body.appendChild(bar);
+    bar.addEventListener('click', e => { if (e.target.closest('[data-act=start]')) startWorkout(currentSel()); });
+  }
+  bar.innerHTML = `<div class="start-inner"><div><b>${sel.length ? fmtMin(estimate(sel)) : t('nothingSel')}</b><small>${t('nEx', { n: sel.length })} · ${sel.length ? labelOf(sessionKey(sel)) : t('tickSome')}</small></div>
+    <button class="btn primary big" data-act="start" ${sel.length ? '' : 'disabled'}>${t('start')}</button></div>`;
+  bar.classList.toggle('hidden', !$('#view-home').classList.contains('active'));
+}
+$('#view-home').addEventListener('click', e => {
+  if (e.target.closest('[data-act="hide-ios"]')) { store.set('hideIosTip', true); return renderHome(); }
+  const p = e.target.closest('[data-preset]');
+  if (p) {
+    const k = p.dataset.preset;
+    EXERCISES.forEach(x => { todaySel[x.id] = k === 'full' || (k === 'daily' && x.section !== 'strength') || (k === 'strength' && x.section === 'strength'); });
+    return renderHome();
+  }
+  const v = e.target.closest('[data-var]');
+  if (v) { const [id, k] = v.dataset.var.split(':'); variants[id] = k; store.set('variants', variants); return renderHome(); }
+  const i = e.target.closest('[data-info]');
+  if (i) openExInfo(i.dataset.info);
+});
+$('#view-home').addEventListener('change', e => {
+  const tg = e.target.closest('[data-toggle]');
+  if (tg) { todaySel[tg.dataset.toggle] = tg.checked; renderHome(); }
+});
+
+/* Library */
+function renderLibrary() {
+  let html = `<div class="safety">${t('safetyFirst')}</div>`;
+  Object.entries(SECTIONS).forEach(([key, sec]) => {
+    html += `<div class="sec-h"><span>${sec.icon} ${t(sec.name)}</span><small>${t(sec.freq)}</small></div>`;
+    EXERCISES.filter(e => e.section === key).forEach(e => {
+      const L = e.txt[lang] || e.txt.en;
+      html += `<details class="lib"><summary><span class="ic">${e.icon}</span><span><b>${L.name}</b><small>${L.rx}</small></span></summary>
+        <div class="lib-body">${exDetailHTML(e.id)}<div style="margin-top:14px"><button class="btn primary" data-practice="${e.id}">${t('practise')}</button></div></div></details>`;
+    });
+  });
+  $('#view-library').innerHTML = html;
+}
+$('#view-library').addEventListener('click', e => {
+  const b = e.target.closest('[data-practice]');
+  if (b) startWorkout([{ id: b.dataset.practice, variant: variants[b.dataset.practice] || 'standard' }]);
+});
+
+/* Progress */
+function streak() {
+  const days = new Set(history.map(h => dayKey(new Date(h.date))));
+  let i = days.has(dayKey(daysAgo(0))) ? 0 : 1, n = 0;
+  while (days.has(dayKey(daysAgo(i)))) { n++; i++; }
+  return n;
+}
+function renderProgress() {
+  const r = strengthStatus();
+  const todayCount = history.filter(x => dayKey(new Date(x.date)) === dayKey(new Date())).length;
+  let html = `<div class="stats">
+    <div class="stat"><b>${nf(history.length)}</b><small>${t('stTotal')}</small></div>
+    <div class="stat"><b>${nf(streak())} 🔥</b><small>${t('stStreak')}</small></div>
+    <div class="stat"><b>${nf(r.week)}/${nf(4)}</b><small>${t('stStrength')}</small></div>
+    <div class="stat"><b>${nf(todayCount)}/${nf(2)}</b><small>${t('stToday')}</small></div></div>`;
+
+  const byDay = {};
+  history.forEach(h => { const k = dayKey(new Date(h.date)); byDay[k] = byDay[k] === 'str' || h.strength ? 'str' : 'mob'; });
+  const today = new Date(); today.setHours(12, 0, 0, 0);
+  const dow = lang === 'fa' ? (today.getDay() + 1) % 7 : (today.getDay() + 6) % 7; // fa week starts Saturday
+  const start = new Date(today); start.setDate(today.getDate() - dow - 21);
+  const dayFmt = new Intl.DateTimeFormat(locale(), { day: 'numeric' });
+  let cal = t('weekdays').split(',').map(d => `<div class="dh">${d}</div>`).join('');
+  for (let i = 0; i < 28; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    const k = dayKey(d);
+    cal += `<div class="d ${byDay[k] || ''} ${k === dayKey(today) ? 'today' : ''} ${d > today ? 'future' : ''}">${dayFmt.format(d)}</div>`;
+  }
+  html += `<div class="card"><b>${t('last4')}</b><div class="cal" style="margin-top:10px">${cal}</div>
+    <div class="legend"><span><i style="background:#99e2d6"></i>${t('lgMob')}</span><span><i style="background:var(--brand)"></i>${t('lgStr')}</span></div></div>`;
+
+  const pts = history.filter(h => h.painBefore != null && h.painAfter != null).slice(-14);
+  if (pts.length) {
+    const Wd = 320, Hd = 150, L = 26, R = 10, T = 10, B = 22;
+    const x = i => pts.length === 1 ? (L + Wd - R) / 2 : L + i * (Wd - L - R) / (pts.length - 1);
+    const y = v => T + (10 - v) * (Hd - T - B) / 10;
+    const line = key => pts.map((p, i) => `${x(i).toFixed(1)},${y(p[key]).toFixed(1)}`).join(' ');
+    let svg = `<svg viewBox="0 0 ${Wd} ${Hd}" width="100%" style="display:block;direction:ltr"><rect x="${L}" y="${y(3)}" width="${Wd - L - R}" height="${y(0) - y(3)}" fill="#dcfce7"/>`;
+    [0, 3, 5, 10].forEach(v => { svg += `<line x1="${L}" x2="${Wd - R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2eae8"/><text x="${L - 6}" y="${y(v) + 4}" font-size="10" text-anchor="end" fill="#5d726e">${nf(v)}</text>`; });
+    svg += `<polyline points="${line('painBefore')}" fill="none" stroke="#9fb3af" stroke-width="2" stroke-dasharray="4 3"/><polyline points="${line('painAfter')}" fill="none" stroke="#0f766e" stroke-width="2.5"/>`;
+    pts.forEach((p, i) => { svg += `<circle cx="${x(i)}" cy="${y(p.painBefore)}" r="3" fill="#9fb3af"/><circle cx="${x(i)}" cy="${y(p.painAfter)}" r="3.5" fill="#0f766e"/>`; });
+    svg += `<text x="${L}" y="${Hd - 5}" font-size="10" fill="#5d726e">${t('older')}</text><text x="${Wd - R}" y="${Hd - 5}" font-size="10" text-anchor="end" fill="#5d726e">${t('latest')}</text></svg>`;
+    html += `<div class="card"><b>${t('painTrend')}</b> <small class="muted">${t('painTrendSub', { n: pts.length })}</small>${svg}
+      <div class="legend"><span><i style="background:#9fb3af"></i>${t('before')}</span><span><i style="background:#0f766e"></i>${t('after')}</span><span><i style="background:#dcfce7"></i>${t('safeZone')}</span></div></div>`;
+  }
+
+  html += `<div class="card"><b>${t('history')}</b>`;
+  if (!history.length) html += `<p class="muted">${t('noHistory')}</p>`;
+  history.slice().reverse().slice(0, 40).forEach(h => {
+    const d = new Date(h.date);
+    const sets = h.exercises.reduce((a, e) => a + e.done, 0);
+    html += `<div class="hist"><div><b>${h.strength ? '💪' : '🌿'} ${recLabel(h)}</b><small>${d.toLocaleDateString(locale(), { weekday: 'short', day: 'numeric', month: 'short' })} ${d.toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })} · ${fmtTime(h.durationSec)} · ${t('nSets', { n: sets })}</small></div>
+      ${h.painAfter != null ? `<span class="pain-pill">${t('pain')} <span style="color:${painColor(h.painBefore)}">${nf(h.painBefore)}</span> ${t('arrow')} <span style="color:${painColor(h.painAfter)}">${nf(h.painAfter)}</span></span>` : ''}
+      <button class="icon-btn sm" data-del="${h.id}" aria-label="${t('del')}">🗑</button></div>`;
+  });
+  html += `</div>`;
+  $('#view-progress').innerHTML = html;
+}
+$('#view-progress').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]');
+  if (!b) return;
+  showModal({ title: t('delQ'), buttons: [{ label: t('del'), cls: 'danger', onClick: () => { history = history.filter(h => String(h.id) !== b.dataset.del); saveHistory(); initTodaySel(); renderProgress(); } }, { label: t('cancel'), cls: 'ghost' }] });
+});
+
+/* Settings */
+function renderSettings() {
+  const opt = (vals, cur) => vals.map(v => `<option value="${v}" ${v === cur ? 'selected' : ''}>${nf(v)} ${t('secUnit')}</option>`).join('');
+  const sw = (k) => `<label class="switch"><input type="checkbox" data-set="${k}" ${settings[k] ? 'checked' : ''}><span></span></label>`;
+  $('#view-settings').innerHTML = `
+  <div class="card">
+    <div class="set-row"><div><b>${t('sLang')}</b><small>${t('sLangSub')}</small></div><select data-set="lang"><option value="fa" ${lang === 'fa' ? 'selected' : ''}>فارسی</option><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option></select></div>
+    <div class="set-row"><div><b>${t('sRest')}</b><small>${t('sRestSub')}</small></div><select data-set="rest">${opt([10, 15, 20, 30, 45, 60], settings.rest)}</select></div>
+    <div class="set-row"><div><b>${t('sPrep')}</b><small>${t('sPrepSub')}</small></div><select data-set="prep">${opt([5, 10, 15, 20], settings.prep)}</select></div>
+    <div class="set-row"><div><b>${t('sSound')}</b><small>${t('sSoundSub')}</small></div>${sw('sound')}</div>
+    <div class="set-row"><div><b>${t('sVoice')}</b><small>${t('sVoiceSub')}</small></div>${sw('voice')}</div>
+    <div class="set-row"><div><b>${t('sWake')}</b><small>${t('sWakeSub')}</small></div>${sw('wake')}</div>
+  </div>
+  <div class="card">
+    <div class="set-row"><div><b>${t('sSafety')}</b></div><button class="btn small" data-act="safety">${t('view')}</button></div>
+    <div class="set-row"><div><b>${t('sResetVar')}</b><small>${t('sResetVarSub')}</small></div><button class="btn small" data-act="resetvar">${t('reset')}</button></div>
+    <div class="set-row"><div><b>${t('sClear')}</b><small>${t('sClearSub')}</small></div><button class="btn small warn" data-act="clear">${t('clear')}</button></div>
+  </div>
+  <p class="muted" style="font-size:13px;text-align:center">${t('footer')}</p>`;
+}
+$('#view-settings').addEventListener('change', e => {
+  const tg = e.target.closest('[data-set]'); if (!tg) return;
+  const k = tg.dataset.set;
+  if (k === 'lang') {
+    settings.lang = lang = tg.value; saveSettings();
+    applyLang(); renderSettings(); toast(t('saved'));
+    return;
+  }
+  settings[k] = tg.type === 'checkbox' ? tg.checked : +tg.value;
+  saveSettings();
+  if (k === 'voice' && tg.checked) { if (!findVoice() && lang === 'fa') toast(t('noVoice')); else say(t('voiceOn')); return; }
+  if (k === 'sound' && tg.checked) { unlockAudio(); beep(); }
+  toast(t('saved'));
+});
+$('#view-settings').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  if (a.dataset.act === 'safety') showSafety();
+  if (a.dataset.act === 'resetvar') { variants = {}; store.set('variants', variants); toast(t('allStd')); }
+  if (a.dataset.act === 'clear') showModal({ title: t('clearQ'), html: t('clearQX'), buttons: [{ label: t('delAll'), cls: 'danger', onClick: () => { history = []; saveHistory(); initTodaySel(); toast(t('cleared')); } }, { label: t('cancel'), cls: 'ghost' }] });
+});
+
+function showSafety(first) {
+  showModal({
+    title: t('safetyT'), dismissable: !first,
+    html: (first ? `<p style="text-align:center"><select id="first-lang"><option value="fa" ${lang === 'fa' ? 'selected' : ''}>فارسی</option><option value="en" ${lang === 'en' ? 'selected' : ''}>English</option></select></p>` : '') + t('safetyX'),
+    buttons: [{ label: first ? t('letsGo') : t('close'), cls: 'primary', onClick: () => store.set('safetyAck', true) }],
+    onOpen: box => {
+      const s = $('#first-lang', box);
+      if (s) s.onchange = () => { settings.lang = lang = s.value; saveSettings(); applyLang(); showView('home'); showSafety(true); };
+    }
+  });
+}
+
+/* ================= workout engine ================= */
+function easierSel(sel) { return sel.map(s => { const e = EX(s.id); return { id: s.id, variant: e.variants && e.variants.easier ? 'easier' : 'standard' }; }); }
+
+function startWorkout(sel) {
+  if (!sel.length) { toast(t('tickOne')); return; }
+  unlockAudio();
+  painCheck(t('quickPain'), t('painNow'), null, pain => {
+    const go = s => {
+      const steps = buildSteps(s);
+      const cum = []; let tt = 0; steps.forEach(st => { cum.push(tt); tt += st.dur; });
+      W = { sel: s.map(x => ({ ...x })), labelKey: sessionKey(s), steps, cum, total: tt, i: 0, elapsed: 0, running: false, last: 0, cue: null, painBefore: pain, activeSec: 0, done: {} };
+      $('#workout').classList.remove('hidden');
+      document.body.classList.add('noscroll');
+      renderStep();
+      play();
+    };
+    if (pain >= 7) {
+      showModal({ title: t('highT'), dismissable: false, html: t('highX'),
+        buttons: [{ label: t('gentleOnly'), cls: 'primary', onClick: () => go([{ id: 'pumps', variant: 'easier' }, { id: 'alphabet', variant: 'easier' }]) }, { label: t('contAnyway'), onClick: () => go(sel) }, { label: t('cancel'), cls: 'ghost' }] });
+    } else if (pain >= 4) {
+      showModal({ title: t('modT'), dismissable: false, html: t('modX'),
+        buttons: [{ label: t('useEasier'), cls: 'primary', onClick: () => go(easierSel(sel)) }, { label: t('keepPlan'), onClick: () => go(sel) }, { label: t('cancel'), cls: 'ghost' }] });
+    } else go(sel);
+  });
+}
+
+const stepTag = st => ({ prep: t('tagPrep'), rest: t('tagRest'), switch: t('tagSwitch'), hold: t('tagHold'), paced: t('tagGo') }[st.kind]);
+const demoSvg = () => $('#w-demo svg');
+
+function renderStep() {
+  const st = W.steps[W.i], ex = st.ex;
+  const exIndex = W.sel.findIndex(s => s.id === ex.id) + 1;
+  const cls = st.work ? 'work' : st.kind;
+  let meta = '', badges = [];
+  if (ex.variant !== 'standard') badges.push(`<span class="badge">${ex.variantLabel}</span>`);
+  const sideBadge = s => `<span class="badge side">${t('sideBadge', { s: sideName(s) })}</span>`;
+  if (st.kind === 'prep') {
+    meta = ex.rx;
+    if (ex.perSide) badges.unshift(`<span class="badge side">${t('startsLeft')}</span>`);
+  } else if (st.work) {
+    meta = st.dir ? t('dirOf', { a: st.set, b: st.totalSets, c: st.dir.label }) : t('setOf', { a: st.set, b: st.totalSets });
+    if (st.side) badges.unshift(sideBadge(st.side));
+  } else if (st.kind === 'rest') {
+    meta = st.nextDir ? t('nextDir', { c: st.nextDir.label }) : t('nextSet', { a: st.nextSet, b: st.totalSets });
+    if (st.side) badges.unshift(sideBadge(st.side));
+  } else if (st.kind === 'switch') {
+    meta = t('switchMeta');
+    badges.unshift(`<span class="badge side">${t('nextRight')}</span>`);
+  }
+  const note = ex.note ? `<div class="w-note">💡 ${ex.note}</div>` : '';
+  $('#workout').innerHTML = `
+    <div class="w-top">
+      <button class="icon-btn" data-act="exit" aria-label="✕">✕</button>
+      <div class="w-progress"><div class="w-bar"><i id="w-bar"></i></div><small>${t('exOf', { a: exIndex, b: W.sel.length })} · ${labelOf(W.labelKey)}</small></div>
+      <button class="icon-btn" data-act="sound" aria-label="sound">${settings.sound ? '🔔' : '🔕'}</button>
+    </div>
+    <div class="w-body k-${cls}">
+      <span class="w-tag">${stepTag(st)}</span>
+      <h2 class="w-name">${ex.icon} ${ex.name}</h2>
+      <div class="w-meta">${meta}</div>
+      <div class="w-badges">${badges.join('')}</div>
+      <div class="w-demo" id="w-demo">${demoFor(ex, st)}</div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 200 200"><circle class="ring-bg" cx="100" cy="100" r="90"/><circle class="ring-fg" id="ring-fg" cx="100" cy="100" r="90" stroke-dasharray="565.49" stroke-dashoffset="0"/></svg>
+        <div class="ring-center"><div class="ring-main" id="ring-main"></div><div class="ring-sub" id="ring-sub"></div></div>
+      </div>
+      <div class="w-cue" id="w-cue"></div>
+      ${note}
+      <details class="w-how" ${st.kind === 'prep' || st.kind === 'switch' ? 'open' : ''}><summary>${t('hHow')}</summary><ol>${ex.howTo.map(s => `<li>${s}</li>`).join('')}</ol></details>
+    </div>
+    <div class="w-controls">
+      <button class="ctl" data-act="prev" aria-label="prev">⏮</button>
+      <button class="ctl big" data-act="toggle" id="w-toggle" aria-label="play">⏸</button>
+      <button class="ctl" data-act="next" aria-label="next">⏭</button>
+    </div>
+    <div class="w-actions">
+      ${st.work ? `<button class="btn small" data-act="done">${t('setDone')}</button>` : ''}
+      ${!st.work && st.kind !== 'prep' ? `<button class="btn small" data-act="next">${t('skipRest')}</button>` : ''}
+      ${st.kind === 'prep' ? `<button class="btn small" data-act="next">${t('ready')}</button>` : ''}
+      <button class="btn small warn" data-act="hurt">${t('hurts')}</button>
+    </div>`;
+  const svg = demoSvg();
+  if (svg && !W.running) { try { svg.pauseAnimations(); } catch (e) {} }
+  if (W.running) announce(st);
+  updateLive();
+}
+
+function announce(st) {
+  const ex = st.ex;
+  if (st.kind === 'prep') { beep(520, .15); say(t('sayPrep', { name: ex.name }) + (ex.perSide ? t('sayLeft') : '')); }
+  else if (st.kind === 'rest') { beep(440, .25); say(t('sayRest')); }
+  else if (st.kind === 'switch') { beep(440, .25); say(t('saySwitch')); }
+  else if (st.kind === 'hold') { beep(880, .2); say(t('sayHold', { side: st.side ? t('saySide', { s: sideName(st.side) }) : '', set: st.set, dur: st.dur })); }
+  else if (st.kind === 'paced' && st.dir) say(st.dir.label);
+}
+
+function updateLive() {
+  if (!W) return;
+  const st = W.steps[W.i]; if (!st) return;
+  const remain = Math.max(0, st.dur - W.elapsed);
+  const C = 565.49;
+  let main, sub, cue, offset, word = false;
+  if (st.kind === 'paced') {
+    const tt = Math.min(W.elapsed, st.dur - 1e-6);
+    const rep = Math.floor(tt / st.cycle);
+    let r = tt - rep * st.cycle, pi = 0;
+    while (pi < st.phases.length - 1 && r >= st.phases[pi].dur) { r -= st.phases[pi].dur; pi++; }
+    const ph = st.phases[pi];
+    main = ph.short; word = ph.short.length > 2;
+    sub = st.ex.phaseCounter ? t('letterOf', { a: pi + 1, b: st.phases.length }) : t('repOf', { a: rep + 1, b: st.reps, s: Math.ceil(ph.dur - r) });
+    cue = ph.label + (st.dir ? `<div style="font-weight:400;font-size:15px;opacity:.85;margin-top:4px">${st.dir.desc}</div>` : '');
+    offset = C * (1 - r / ph.dur);
+    const key = rep + ':' + pi;
+    if (W.running && W.cue !== key) { W.cue = key; beep(pi === 0 ? 880 : 620, .09); say(ph.short, false); }
+  } else {
+    const s = Math.ceil(remain);
+    main = nf(s);
+    sub = st.kind === 'hold' ? t('secHold') : st.kind === 'rest' ? t('secRest') : t('seconds');
+    offset = C * (W.elapsed / st.dur);
+    if (st.kind === 'hold') cue = st.side ? t('cueHoldSide', { s: sideName(st.side) }) : t('cueHold');
+    else if (st.kind === 'rest') cue = t('cueRest');
+    else if (st.kind === 'switch') cue = t('cueSwitch');
+    else cue = t('cuePos') + (st.ex.perSide ? t('cueLeftFirst') : '');
+    if (W.running && s <= 3 && s >= 1 && W.cue !== s) { W.cue = s; beep(st.kind === 'hold' ? 660 : 520, .08); }
+  }
+  if (!W.running) sub = t('paused');
+  const m = $('#ring-main'); if (!m) return;
+  m.textContent = main; m.classList.toggle('word', word);
+  $('#ring-sub').textContent = sub;
+  if ($('#w-cue').innerHTML !== cue) $('#w-cue').innerHTML = cue;
+  $('#ring-fg').setAttribute('stroke-dashoffset', offset.toFixed(2));
+  $('#w-bar').style.width = (100 * (W.cum[W.i] + Math.min(W.elapsed, st.dur)) / W.total).toFixed(2) + '%';
+  $('#w-toggle').textContent = W.running ? '⏸' : '▶';
+}
+
+function play() {
+  if (!W) return;
+  unlockAudio();
+  const fresh = W.elapsed === 0;
+  W.running = true; W.last = performance.now();
+  requestWake();
+  const svg = demoSvg(); if (svg) { try { svg.unpauseAnimations(); } catch (e) {} }
+  if (fresh) announce(W.steps[W.i]);
+  updateLive();
+}
+function pause() {
+  if (!W) return;
+  W.running = false;
+  const svg = demoSvg(); if (svg) { try { svg.pauseAnimations(); } catch (e) {} }
+  updateLive();
+}
+function goTo(i) {
+  if (i < 0) i = 0;
+  if (i >= W.steps.length) return finishWorkout();
+  W.i = i; W.elapsed = 0; W.cue = null;
+  renderStep();
+}
+function credit(st) { W.done[st.ex.id] = (W.done[st.ex.id] || 0) + 1; }
+
+setInterval(() => {
+  if (!W || !W.running) return;
+  const now = performance.now();
+  const dt = (now - W.last) / 1000; W.last = now;
+  W.elapsed += dt; W.activeSec += dt;
+  const st = W.steps[W.i];
+  if (W.elapsed >= st.dur) {
+    if (st.work) { credit(st); beep(1046, .25); }
+    goTo(W.i + 1);
+  } else updateLive();
+}, 100);
+
+$('#workout').addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a || !W) return;
+  const act = a.dataset.act, st = W.steps[W.i];
+  if (act === 'toggle') W.running ? pause() : play();
+  else if (act === 'next') goTo(W.i + 1);
+  else if (act === 'prev') { if (W.elapsed > 2) { W.elapsed = 0; W.cue = null; updateLive(); } else goTo(W.i - 1); }
+  else if (act === 'done') { credit(st); beep(1046, .2); goTo(W.i + 1); }
+  else if (act === 'sound') { settings.sound = !settings.sound; saveSettings(); a.textContent = settings.sound ? '🔔' : '🔕'; }
+  else if (act === 'hurt') hurtMenu();
+  else if (act === 'exit') exitMenu();
+  else if (act === 'home') closeWorkout();
+});
+
+function hurtMenu() {
+  const wasRunning = W.running; pause();
+  const st = W.steps[W.i], ex = st.ex, base = EX(ex.id);
+  const easy = base.variants && base.variants.easier && (base.variants.easier.txt[lang] || base.variants.easier.txt.en);
+  const buttons = [];
+  if (easy && ex.variant !== 'easier') buttons.push({ label: t('toEasier', { l: easy.label }), cls: 'primary', onClick: () => switchVariant(ex.id, 'easier') });
+  buttons.push({ label: t('skipEx'), onClick: () => { let j = W.i + 1; while (j < W.steps.length && W.steps[j].ex.id === ex.id) j++; goTo(j); if (W) play(); } });
+  buttons.push({ label: t('endNow'), onClick: () => finishWorkout() });
+  buttons.push({ label: t('okCont'), cls: 'ghost', onClick: () => { if (wasRunning) play(); } });
+  showModal({ title: t('hurtT'), dismissable: false, html: t('hurtX') + (easy ? `<p class="muted">${t('easierIs')}${easy.rx}${easy.note ? ' — ' + easy.note : ''}</p>` : ''), buttons });
+}
+function switchVariant(id, variant) {
+  const s = W.sel.find(x => x.id === id); if (s) s.variant = variant;
+  W.steps = buildSteps(W.sel);
+  W.cum = []; let tt = 0; W.steps.forEach(st => { W.cum.push(tt); tt += st.dur; }); W.total = tt;
+  delete W.done[id];
+  goTo(W.steps.findIndex(st => st.ex.id === id));
+  play();
+  toast(t('switched'));
+}
+function exitMenu() {
+  const wasRunning = W.running; pause();
+  const anyDone = Object.keys(W.done).length > 0;
+  const buttons = [];
+  if (anyDone) buttons.push({ label: t('finishSave'), cls: 'primary', onClick: () => finishWorkout() });
+  buttons.push({ label: t('discard'), cls: anyDone ? 'warn' : 'primary', onClick: () => closeWorkout() });
+  buttons.push({ label: t('keepGoing'), cls: 'ghost', onClick: () => { if (wasRunning) play(); } });
+  showModal({ title: t('endQ'), html: anyDone ? t('canSave') : t('noSetsYet'), buttons, dismissable: false });
+}
+function closeWorkout() {
+  W = null; releaseWake();
+  try { speechSynthesis.cancel(); } catch (e) {}
+  initTodaySel();
+  $('#workout').classList.add('hidden'); $('#workout').innerHTML = '';
+  document.body.classList.remove('noscroll');
+  showView('home');
+}
+function finishWorkout() {
+  W.running = false; releaseWake();
+  const exercises = W.sel.map(s => ({ id: s.id, variant: s.variant || 'standard', done: W.done[s.id] || 0, total: W.steps.filter(x => x.work && x.ex.id === s.id).length }));
+  if (!exercises.some(e => e.done > 0)) {
+    showModal({ title: t('nothingT'), html: t('nothingX'), buttons: [{ label: t('ok'), cls: 'primary', onClick: closeWorkout }], dismissable: false });
+    return;
+  }
+  say(t('sayDone'));
+  beep(784, .15); setTimeout(() => beep(1046, .3), 160);
+  painCheck(t('doneT'), t('feelNow'), W.painBefore, after => {
+    const rec = {
+      id: Date.now(), date: new Date().toISOString(), labelKey: W.labelKey, durationSec: Math.round(W.activeSec),
+      painBefore: W.painBefore, painAfter: after, exercises,
+      strength: exercises.some(e => e.done > 0 && EX(e.id).section === 'strength')
+    };
+    history.push(rec); saveHistory();
+    renderSummary(rec);
+  });
+}
+function renderSummary(rec) {
+  const done = rec.exercises.reduce((a, e) => a + e.done, 0), total = rec.exercises.reduce((a, e) => a + e.total, 0);
+  const diff = rec.painAfter - rec.painBefore;
+  const advice = (rec.painAfter >= 7 || diff >= 3) ? t('advBad') : (rec.painAfter > 3 || diff > 0) ? t('advMild') : t('advGood');
+  $('#workout').innerHTML = `<div class="summary">
+    <div class="big-emoji">🎉</div><h2>${t('great')}</h2><div style="opacity:.75">${recLabel(rec)}</div>
+    <div class="sum-tiles"><div><b>${fmtTime(rec.durationSec)}</b><small>${t('time')}</small></div><div><b>${nf(done)}/${nf(total)}</b><small>${t('setsDone')}</small></div>
+      <div><b><span style="color:${painColor(rec.painBefore)}">${nf(rec.painBefore)}</span> ${t('arrow')} <span style="color:${painColor(rec.painAfter)}">${nf(rec.painAfter)}</span></b><small>${t('pain')}</small></div></div>
+    <div class="sum-advice">${advice}</div>
+    <div class="sum-list">${rec.exercises.map(e => { const x = getEx(e.id, e.variant); return `<div><span>${x.icon} ${x.name}${e.variant !== 'standard' ? ` <small style="opacity:.6">(${x.variantLabel})</small>` : ''}</span><span>${e.done >= e.total ? '✅' : e.done ? '◐' : '—'} ${nf(e.done)}/${nf(e.total)}</span></div>`; }).join('')}</div>
+    <button class="btn primary big" data-act="home" style="width:100%">${t('doneBtn')}</button></div>`;
+  W.summary = true;
+}
+
+document.addEventListener('keydown', e => {
+  if (!W || W.summary || modalOpen() || $('#workout').classList.contains('hidden')) return;
+  if (e.code === 'Space') { e.preventDefault(); W.running ? pause() : play(); }
+  else if (e.code === 'ArrowRight') goTo(W.i + 1);
+  else if (e.code === 'ArrowLeft') goTo(W.i - 1);
+});
+
+/* ================= init ================= */
+applyLang();
+initTodaySel();
+showView('home');
+if (!store.get('safetyAck', false)) showSafety(true);
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
